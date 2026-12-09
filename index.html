@@ -208,10 +208,6 @@
       <div class="story-progress-bar" id="story-progress-bar" aria-label="Journal story navigation"></div>
 
       <div class="flipbook-container" id="flipbook-container">
-        <button class="modal-exit-fab" id="modal-close-btn" type="button" aria-label="Close reader (Esc)" title="Close reader (Esc)">
-          <span aria-hidden="true">×</span>
-        </button>
-
         <div class="flipbook-frame-header">
           <div class="modal-student-meta">
             <span class="modal-index" id="modal-index">#02</span>
@@ -224,26 +220,34 @@
           <div class="modal-actions">
             <div class="reader-mode-switch" id="reader-mode-switch" role="group" aria-label="Reader view mode">
               <button class="mode-btn is-active" data-mode="embed" type="button">FlipHTML5 Live</button>
-              <button class="mode-btn" data-mode="preview3d" type="button">3D Page-Flipper</button>
+              <button class="mode-btn" data-mode="preview3d" type="button">3D Preview</button>
             </div>
 
+            <button class="modal-nav-btn" id="modal-fullscreen-btn" type="button" title="Toggle OS Fullscreen" aria-label="Toggle fullscreen">
+              ⛶ Fullscreen
+            </button>
+
             <a class="modal-external-btn" id="modal-external-link" href="#" target="_blank" rel="noopener noreferrer">
-              Open Direct FlipHTML5 Tab <span aria-hidden="true">↗</span>
+              New Tab <span aria-hidden="true">↗</span>
             </a>
 
             <div class="modal-nav-pair">
               <button class="modal-nav-btn" id="modal-prev-btn" type="button" aria-label="Previous journal">← Prev</button>
               <button class="modal-nav-btn" id="modal-next-btn" type="button" aria-label="Next journal">Next →</button>
             </div>
+
+            <button class="modal-exit-fab" id="modal-close-btn" type="button" aria-label="Close reader (Esc)" title="Close reader (Esc)">
+              <span aria-hidden="true">×</span>
+            </button>
           </div>
         </div>
 
         <div class="flipbook-viewport">
-          <!-- Live FlipHTML5 Frame -->
+          <!-- Live FlipHTML5 Frame (Full Immersive Viewport) -->
           <div class="embed-frame-wrap" id="embed-frame-wrap">
             <div class="iframe-loading" id="iframe-loading">
               <span class="loading-spinner" aria-hidden="true"></span>
-              <span>Summoning FlipHTML5 Journal...</span>
+              <span>Opening FlipHTML5 Journal...</span>
             </div>
             <iframe
               id="flipbook-iframe"
@@ -252,10 +256,6 @@
               allowfullscreen
               loading="lazy"
             ></iframe>
-            <div class="iframe-fallback-note">
-              <span>Use FlipHTML5 controls directly inside the frame, switch to <strong>3D Page-Flipper</strong>, or</span>
-              <a id="iframe-fallback-link" href="#" target="_blank" rel="noopener noreferrer">Open Direct FlipHTML5 Tab ↗</a>
-            </div>
           </div>
 
           <!-- Companion Interactive 3D Page-Flipper -->

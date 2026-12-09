@@ -51,11 +51,13 @@
 
   // Modal DOM
   const modal = document.getElementById("reader-modal");
+  const flipbookContainer = document.getElementById("flipbook-container");
   const storyProgressBar = document.getElementById("story-progress-bar");
   const modalIndex = document.getElementById("modal-index");
   const modalStudentName = document.getElementById("modal-student-name");
   const readerModeSwitch = document.getElementById("reader-mode-switch");
   const modeButtons = Array.from(document.querySelectorAll(".mode-btn"));
+  const modalFullscreenBtn = document.getElementById("modal-fullscreen-btn");
   const modalExternalLink = document.getElementById("modal-external-link");
   const modalPrevBtn = document.getElementById("modal-prev-btn");
   const modalNextBtn = document.getElementById("modal-next-btn");
@@ -64,7 +66,6 @@
   const embedFrameWrap = document.getElementById("embed-frame-wrap");
   const iframeLoading = document.getElementById("iframe-loading");
   const flipbookIframe = document.getElementById("flipbook-iframe");
-  const iframeFallbackLink = document.getElementById("iframe-fallback-link");
 
   const preview3dWrap = document.getElementById("preview3d-wrap");
   const book3dStage = document.getElementById("book3d-stage");
@@ -795,6 +796,12 @@
     book3dCounter.textContent = `Page ${currentPageNum} / ${totalPageStr}`;
   }
 
+  function getDirectFlipbookUrl(url) {
+    if (!url) return "";
+    if (url.includes("#")) return url;
+    return `${url.replace(/\/+$/, "")}/#p=1`;
+  }
+
   function applyReaderMode(mode, student) {
     if (!student || !student.url) {
       embedFrameWrap.classList.add("hidden");
@@ -808,13 +815,14 @@
     modeButtons.forEach((b) => b.classList.toggle("is-active", b.dataset.mode === mode));
 
     pendingStage.classList.add("hidden");
-    bottomFlipBar.classList.remove("hidden");
     if (mode === "embed") {
       preview3dWrap.classList.add("hidden");
+      bottomFlipBar.classList.add("hidden");
       embedFrameWrap.classList.remove("hidden");
     } else {
       embedFrameWrap.classList.add("hidden");
       preview3dWrap.classList.remove("hidden");
+      bottomFlipBar.classList.remove("hidden");
     }
   }
 
@@ -830,19 +838,21 @@
     render3DBookPreview(student);
 
     if (student.url) {
+      const directUrl = getDirectFlipbookUrl(student.url);
       readerModeSwitch.classList.remove("hidden");
+      if (modalFullscreenBtn) modalFullscreenBtn.classList.remove("hidden");
       modalExternalLink.classList.remove("hidden");
-      modalExternalLink.href = student.url;
-      iframeFallbackLink.href = student.url;
+      modalExternalLink.href = directUrl;
 
       iframeLoading.classList.remove("is-loaded");
-      flipbookIframe.src = student.url;
+      flipbookIframe.src = directUrl;
       setTimeout(() => iframeLoading.classList.add("is-loaded"), 2800);
 
       applyReaderMode(state.readerMode, student);
     } else {
       flipbookIframe.src = "about:blank";
       readerModeSwitch.classList.add("hidden");
+      if (modalFullscreenBtn) modalFullscreenBtn.classList.add("hidden");
       modalExternalLink.classList.add("hidden");
       pendingMonogram.textContent = getMonogram(student.name);
       pendingName.textContent = student.name;
@@ -856,6 +866,9 @@
   }
 
   function closeModal() {
+    if (document.fullscreenElement && typeof document.exitFullscreen === "function") {
+      document.exitFullscreen().catch(() => {});
+    }
     modal.classList.add("hidden");
     appShell.classList.remove("is-blurred");
     flipbookIframe.src = "about:blank";
@@ -874,6 +887,16 @@
   flipbookIframe.addEventListener("load", () => {
     iframeLoading.classList.add("is-loaded");
   });
+
+  if (modalFullscreenBtn && flipbookContainer) {
+    modalFullscreenBtn.addEventListener("click", () => {
+      if (document.fullscreenElement && typeof document.exitFullscreen === "function") {
+        document.exitFullscreen().catch(() => {});
+      } else if (typeof flipbookContainer.requestFullscreen === "function") {
+        flipbookContainer.requestFullscreen().catch(() => {});
+      }
+    });
+  }
 
   modeButtons.forEach((btn) => {
     btn.addEventListener("click", () => {

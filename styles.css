@@ -1220,47 +1220,49 @@ body {
   font-size: 0.75rem;
 }
 
-/* === FOCUSED FLIPBOOK READER STAGE === */
+/* === FULL-SCREEN IMMERSIVE FLIPBOOK READER STAGE === */
 .modal-backdrop {
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: rgba(7, 4, 13, 0.78);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: #07040D;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px 20px;
-  animation: modalFadeIn 0.35s var(--spring-ease);
+  align-items: stretch;
+  justify-content: stretch;
+  padding: 0;
+  animation: modalFadeIn 0.28s var(--spring-ease);
 }
 
 @keyframes modalFadeIn {
-  from { opacity: 0; transform: scale(0.97); }
+  from { opacity: 0; transform: scale(0.985); }
   to { opacity: 1; transform: scale(1); }
 }
 
 .reader-stage-shell {
-  width: 100%;
-  max-width: 1220px;
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 12px;
+  align-items: stretch;
+  gap: 0;
 }
 
 .story-progress-bar {
   width: 100%;
   display: grid;
   grid-template-columns: repeat(23, minmax(0, 1fr));
-  gap: 5px;
+  gap: 4px;
+  padding: 5px 12px 3px;
+  background: rgba(7, 4, 13, 0.96);
+  flex-shrink: 0;
 }
 
 .story-segment {
   appearance: none;
   border: none;
   padding: 0;
-  height: 5px;
+  height: 3.5px;
   border-radius: 9999px;
   background: rgba(154, 138, 184, 0.25);
   cursor: pointer;
@@ -1272,52 +1274,48 @@ body {
 }
 
 .story-segment:hover {
-  transform: scaleY(1.7);
+  transform: scaleY(1.8);
   background: var(--accent-electric-orchid);
 }
 
 .story-segment.is-active {
   background: var(--accent-solar-amber);
   box-shadow: 0 0 12px rgba(255, 158, 0, 0.85);
-  transform: scaleY(1.5);
+  transform: scaleY(1.6);
 }
 
 .flipbook-container {
   position: relative;
+  flex: 1;
   width: 100%;
-  height: min(75vh, 720px);
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  border-radius: 22px;
-  background: rgba(11, 5, 20, 0.94);
-  border: 1.5px solid rgba(255, 209, 102, 0.4);
-  box-shadow: var(--shadow-aura-glow), 0 28px 60px rgba(0, 0, 0, 0.9);
-  overflow: visible;
+  border-radius: 0;
+  background: #07040D;
+  border: none;
+  overflow: hidden;
 }
 
 .modal-exit-fab {
-  position: absolute;
-  top: -16px;
-  right: -16px;
-  z-index: 25;
-  width: 44px;
-  height: 44px;
+  position: static;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   border: 1.5px solid var(--accent-molten-gold);
   background: rgba(20, 9, 38, 0.95);
   color: var(--accent-cream-spark);
-  font-size: 1.45rem;
+  font-size: 1.3rem;
   line-height: 1;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 0 22px rgba(255, 209, 102, 0.45), 0 8px 20px rgba(0, 0, 0, 0.75);
   transition: transform 0.25s var(--spring-ease), background 0.2s ease, color 0.2s ease;
 }
 
 .modal-exit-fab:hover {
-  transform: scale(1.1) rotate(90deg);
+  transform: scale(1.08) rotate(90deg);
   background: var(--accent-solar-amber);
   color: var(--text-on-gold);
 }
@@ -1327,40 +1325,40 @@ body {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 12px 32px 12px 18px;
-  border-bottom: 1px solid rgba(255, 209, 102, 0.18);
-  background: rgba(20, 9, 38, 0.88);
-  border-radius: 22px 22px 0 0;
+  gap: 10px;
+  padding: 6px 14px;
+  border-bottom: 1px solid rgba(255, 209, 102, 0.16);
+  background: rgba(14, 7, 26, 0.96);
+  flex-shrink: 0;
 }
 
 .modal-student-meta {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .modal-index {
   font-family: var(--font-mono);
-  font-size: 0.92rem;
+  font-size: 0.82rem;
   font-weight: 700;
   color: var(--text-on-gold);
   background: var(--accent-molten-gold);
-  padding: 5px 10px;
-  border-radius: 10px;
+  padding: 4px 8px;
+  border-radius: 8px;
 }
 
 .modal-student-name {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: 1rem;
   font-weight: 800;
   letter-spacing: -0.02em;
 }
 
 .modal-student-sub {
   margin: 0;
-  font-size: 0.74rem;
+  font-size: 0.68rem;
   color: var(--text-muted);
 }
 
@@ -1448,7 +1446,7 @@ body {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border-radius: 0 0 22px 22px;
+  border-radius: 0;
 }
 
 .embed-frame-wrap {
@@ -1626,14 +1624,19 @@ body {
   justify-content: space-between;
 }
 
-/* === BOTTOM ACTION BAR: ◀ CLICK TO FLIP THROUGH THE PAGES ▶ === */
+/* === BOTTOM ACTION BAR (3D PREVIEW MODE ONLY) === */
 .bottom-flip-bar {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 110;
   display: inline-flex;
   align-items: center;
   gap: 8px;
   padding: 6px;
   border-radius: 9999px;
-  background: rgba(20, 9, 38, 0.88);
+  background: rgba(20, 9, 38, 0.9);
   border: 1.5px solid rgba(255, 209, 102, 0.4);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 24px rgba(255, 158, 0, 0.22);
 }
@@ -1764,17 +1767,12 @@ body {
 }
 
 @media (max-width: 760px) {
-  .modal-exit-fab {
-    top: 10px;
-    right: 10px;
-  }
-
   .flipbook-frame-header {
-    padding-right: 64px;
+    padding: 6px 10px;
   }
 
-  .flipbook-container {
-    height: 76vh;
+  .modal-student-sub {
+    display: none;
   }
 
   .bottom-flip-bar {

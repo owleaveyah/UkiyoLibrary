@@ -11,7 +11,7 @@ window.UKIYOCUADRO_CLASSMATES = [
   { id: "06", name: "CARBAJOSA, O. F.", url: null, aura: "crimson" },
   { id: "07", name: "CARREON, J. M.", url: null, aura: "orchid" },
   { id: "08", name: "DEOCARES, W.", url: "https://online.fliphtml5.com/wendi_deocares/Deocares_Journal_Portfolio-nkVd/", aura: "amber" },
-  { id: "09", name: "GEROCHI, O. G.", url: "https://online.fliphtml5.com/imjvs/GEROCHI_JOURNAL/", aura: "crimson" },
+  { id: "09", name: "GEROCHI, O. G.", url: "https://online.fliphtml5.com/imjvs/gerochi-journal/", aura: "crimson" },
   { id: "10", name: "LEDESMA, J. C.", url: null, aura: "orchid" },
   { id: "11", name: "MALLO, K. A.", url: null, aura: "amber" },
   { id: "12", name: "MIRAR, C. M.", url: "https://online.fliphtml5.com/int_0b1001/Mirar_Journal/", aura: "crimson" },
