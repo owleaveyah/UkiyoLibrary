@@ -63,7 +63,7 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--bg-void-black);
+  background-color: #121115;
   color: var(--text-primary);
 }
 
@@ -71,7 +71,7 @@ body {
   margin: 0;
   min-height: 100vh;
   font-family: var(--font-body);
-  background: var(--bg-void-black);
+  background: transparent;
   color: var(--text-primary);
   overflow-x: hidden;
   line-height: 1.5;
@@ -88,9 +88,9 @@ body {
   inset: -40px;
   width: calc(100vw + 80px);
   height: calc(100vh + 80px);
-  z-index: -2;
+  z-index: 0;
   pointer-events: none;
-  filter: blur(18px) saturate(116%) contrast(112%);
+  filter: blur(18px) saturate(118%) contrast(112%);
   will-change: transform;
 }
 
@@ -99,9 +99,9 @@ body {
   inset: 0;
   width: 100vw;
   height: 100vh;
-  z-index: -1;
+  z-index: 1;
   pointer-events: none;
-  opacity: 0.095;
+  opacity: 0.11;
   mix-blend-mode: soft-light;
   animation: grainShift 8s steps(6) infinite;
 }
@@ -115,6 +115,8 @@ body {
 }
 
 .app-shell {
+  position: relative;
+  z-index: 2;
   min-height: 100vh;
   display: flex;
   flex-direction: column;

@@ -25,30 +25,30 @@
   const streaks = [
     // Upper-left twin diagonal flare
     {
-      x: 0.10, y: 0.18, rx: 0.34, ry: 0.052, angle: -0.96,
-      driftX: 0.055, driftY: 0.065, speed: 0.00024, phase: 0.0, alpha: 0.96
+      x: 0.14, y: 0.20, rx: 0.40, ry: 0.066, angle: -0.96,
+      driftX: 0.065, driftY: 0.075, speed: 0.00024, phase: 0.0, alpha: 1.0
     },
     {
-      x: 0.02, y: 0.25, rx: 0.26, ry: 0.044, angle: -1.02,
-      driftX: 0.045, driftY: 0.055, speed: 0.00029, phase: 1.4, alpha: 0.86
+      x: 0.04, y: 0.28, rx: 0.30, ry: 0.054, angle: -1.02,
+      driftX: 0.055, driftY: 0.065, speed: 0.00029, phase: 1.4, alpha: 0.92
     },
     // Lower-right twin diagonal flare
     {
-      x: 0.88, y: 0.82, rx: 0.36, ry: 0.058, angle: -0.88,
-      driftX: 0.06, driftY: 0.06, speed: 0.00022, phase: 2.6, alpha: 0.98
+      x: 0.85, y: 0.80, rx: 0.42, ry: 0.068, angle: -0.88,
+      driftX: 0.065, driftY: 0.065, speed: 0.00022, phase: 2.6, alpha: 1.0
     },
     {
-      x: 0.95, y: 0.75, rx: 0.24, ry: 0.046, angle: -0.94,
-      driftX: 0.04, driftY: 0.05, speed: 0.00027, phase: 3.9, alpha: 0.82
+      x: 0.92, y: 0.72, rx: 0.28, ry: 0.054, angle: -0.94,
+      driftX: 0.05, driftY: 0.06, speed: 0.00027, phase: 3.9, alpha: 0.88
     },
     // Subtle secondary diagonal flares sweeping slowly along opposite edges
     {
-      x: 0.82, y: 0.14, rx: 0.22, ry: 0.038, angle: -0.82,
-      driftX: 0.05, driftY: 0.045, speed: 0.00019, phase: 5.1, alpha: 0.45
+      x: 0.82, y: 0.16, rx: 0.26, ry: 0.046, angle: -0.82,
+      driftX: 0.055, driftY: 0.05, speed: 0.00019, phase: 5.1, alpha: 0.52
     },
     {
-      x: 0.16, y: 0.86, rx: 0.22, ry: 0.038, angle: -0.92,
-      driftX: 0.05, driftY: 0.045, speed: 0.00021, phase: 0.8, alpha: 0.42
+      x: 0.16, y: 0.84, rx: 0.26, ry: 0.046, angle: -0.92,
+      driftX: 0.055, driftY: 0.05, speed: 0.00021, phase: 0.8, alpha: 0.48
     }
   ];
 
