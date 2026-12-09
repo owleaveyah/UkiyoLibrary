@@ -85,13 +85,12 @@ body {
 /* === BACKGROUND CANVAS & MANDATORY FILM GRAIN === */
 #aura-canvas {
   position: fixed;
-  inset: -40px;
-  width: calc(100vw + 80px);
-  height: calc(100vh + 80px);
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
   z-index: 0;
   pointer-events: none;
-  filter: blur(18px) saturate(118%) contrast(112%);
-  will-change: transform;
+  filter: blur(14px) saturate(112%) contrast(108%);
 }
 
 .film-grain {
@@ -101,7 +100,7 @@ body {
   height: 100vh;
   z-index: 1;
   pointer-events: none;
-  opacity: 0.11;
+  opacity: 0.085;
   mix-blend-mode: soft-light;
   animation: grainShift 8s steps(6) infinite;
 }

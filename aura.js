@@ -1,8 +1,8 @@
 /**
- * Ukiyo Cuadro — Diagonal Thermal-Aura Streaks Canvas (#aura-canvas)
- * Recreates layered diagonal golden-cream -> coral -> violet lens-flare streaks
- * drifting over a matte charcoal-grain void at 60fps, with dampened mouse
- * parallax and automatic throttling when the reader modal is open.
+ * Ukiyo Cuadro — Subtle Corner Thermal-Aura Canvas (#aura-canvas)
+ * Mirrors the uploaded 4s reference loop in a subtle, viewport-fitted composition:
+ * matte charcoal-grain void with alternating diagonal thermal-aura ovals
+ * breathing smoothly in the top-left and bottom-right corners.
  */
 (function () {
   const canvas = document.getElementById("aura-canvas");
@@ -21,58 +21,38 @@
   let currentMouseX = 0;
   let currentMouseY = 0;
 
-  // Elongated diagonal thermal streaks matching the reference light-flare composition
-  const streaks = [
-    // Upper-left twin diagonal flare
-    {
-      x: 0.14, y: 0.20, rx: 0.40, ry: 0.066, angle: -0.96,
-      driftX: 0.065, driftY: 0.075, speed: 0.00024, phase: 0.0, alpha: 1.0
-    },
-    {
-      x: 0.04, y: 0.28, rx: 0.30, ry: 0.054, angle: -1.02,
-      driftX: 0.055, driftY: 0.065, speed: 0.00029, phase: 1.4, alpha: 0.92
-    },
-    // Lower-right twin diagonal flare
-    {
-      x: 0.85, y: 0.80, rx: 0.42, ry: 0.068, angle: -0.88,
-      driftX: 0.065, driftY: 0.065, speed: 0.00022, phase: 2.6, alpha: 1.0
-    },
-    {
-      x: 0.92, y: 0.72, rx: 0.28, ry: 0.054, angle: -0.94,
-      driftX: 0.05, driftY: 0.06, speed: 0.00027, phase: 3.9, alpha: 0.88
-    },
-    // Subtle secondary diagonal flares sweeping slowly along opposite edges
-    {
-      x: 0.82, y: 0.16, rx: 0.26, ry: 0.046, angle: -0.82,
-      driftX: 0.055, driftY: 0.05, speed: 0.00019, phase: 5.1, alpha: 0.52
-    },
-    {
-      x: 0.16, y: 0.84, rx: 0.26, ry: 0.046, angle: -0.92,
-      driftX: 0.055, driftY: 0.05, speed: 0.00021, phase: 0.8, alpha: 0.48
-    }
-  ];
-
   function resize() {
     const scale = 0.65;
-    width = Math.max(420, Math.floor(window.innerWidth * scale));
-    height = Math.max(300, Math.floor(window.innerHeight * scale));
+    width = Math.max(360, Math.floor(window.innerWidth * scale));
+    height = Math.max(260, Math.floor(window.innerHeight * scale));
     canvas.width = width;
     canvas.height = height;
     drawFrame(performance.now());
   }
 
-  function drawStreak(cx, cy, rx, ry, angle, alpha) {
+  /**
+   * Draws a diagonally tilted thermal oval (pale-cream core -> peach/amber ->
+   * coral-magenta -> soft violet halo -> transparent).
+   * When intensity is low, the core fades first, leaving a faint violet rim
+   * exactly like the 00:01 and 00:03 states in the reference clip.
+   */
+  function drawThermalOval(cx, cy, rx, ry, angle, intensity) {
+    if (intensity <= 0.01) return;
+
     ctx.save();
     ctx.translate(cx, cy);
     ctx.rotate(angle);
     ctx.scale(1, ry / rx);
 
+    const coreBoost = Math.pow(intensity, 1.45);
+    const rimBoost = Math.pow(intensity, 0.72);
+
     const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, rx);
-    grad.addColorStop(0.0, `rgba(255, 245, 185, ${(0.96 * alpha).toFixed(3)})`);
-    grad.addColorStop(0.26, `rgba(255, 182, 72, ${(0.92 * alpha).toFixed(3)})`);
-    grad.addColorStop(0.48, `rgba(232, 92, 138, ${(0.76 * alpha).toFixed(3)})`);
-    grad.addColorStop(0.72, `rgba(126, 58, 224, ${(0.56 * alpha).toFixed(3)})`);
-    grad.addColorStop(0.88, `rgba(74, 28, 138, ${(0.24 * alpha).toFixed(3)})`);
+    grad.addColorStop(0.0, `rgba(255, 245, 190, ${(0.56 * coreBoost).toFixed(3)})`);
+    grad.addColorStop(0.24, `rgba(255, 184, 88, ${(0.50 * coreBoost).toFixed(3)})`);
+    grad.addColorStop(0.46, `rgba(226, 88, 146, ${(0.42 * rimBoost).toFixed(3)})`);
+    grad.addColorStop(0.70, `rgba(124, 52, 208, ${(0.36 * rimBoost).toFixed(3)})`);
+    grad.addColorStop(0.88, `rgba(74, 26, 132, ${(0.18 * rimBoost).toFixed(3)})`);
     grad.addColorStop(1.0, "rgba(18, 17, 21, 0)");
 
     ctx.fillStyle = grad;
@@ -83,26 +63,59 @@
   }
 
   function drawFrame(now) {
-    const t = reduceMotionQuery.matches ? 1800 : now;
-    const baseSpan = Math.max(width, height);
+    const t = reduceMotionQuery.matches ? 800 : now;
 
-    // Matte charcoal-void backdrop matching the reference texture
+    // Matte near-black charcoal backdrop
     ctx.fillStyle = "#121115";
     ctx.fillRect(0, 0, width, height);
 
+    // Responsive sizing fitted to viewport so center stays calm & open
+    const fitUnit = Math.min(width, height);
+    const wideBoost = Math.min(1.35, Math.max(0.9, width / (height * 1.4)));
+
+    // Gentle ~7.5s alternating breathing cycle matching the 00:00 -> 00:04 progression
+    const cycle = (t * 0.00084);
+    const tlWave = 0.5 + 0.5 * Math.sin(cycle);           // Top-left bright -> dims at 00:03
+    const brWave = 0.5 + 0.5 * Math.sin(cycle - 2.15);    // Bottom-right dims at 00:01 -> peaks at 00:03
+
+    const px = currentMouseX * 0.35;
+    const py = currentMouseY * 0.35;
+
     ctx.globalCompositeOperation = "screen";
 
-    for (let i = 0; i < streaks.length; i++) {
-      const s = streaks[i];
-      const cx = (s.x + Math.sin(t * s.speed + s.phase) * s.driftX) * width;
-      const cy = (s.y + Math.cos(t * (s.speed * 1.13) + s.phase * 1.2) * s.driftY) * height;
-      const pulse = 0.92 + Math.sin(t * (s.speed * 1.6) + s.phase) * 0.08;
-      const rx = s.rx * baseSpan * pulse;
-      const ry = s.ry * baseSpan * (0.94 + Math.cos(t * (s.speed * 1.4) + s.phase) * 0.06);
-      const angle = s.angle + Math.sin(t * (s.speed * 0.8) + s.phase) * 0.07;
+    // === TOP-LEFT CORNER: Twin overlapping diagonal thermal ovals ===
+    const tlPrimaryIntensity = 0.22 + 0.78 * tlWave;
+    const tlSecondaryIntensity = 0.14 + 0.72 * Math.max(0, Math.sin(cycle + 0.55) * 0.5 + 0.5);
 
-      drawStreak(cx, cy, rx, ry, angle, s.alpha);
-    }
+    drawThermalOval(
+      width * (0.065 + 0.015 * Math.sin(cycle * 0.7)) + px,
+      height * (0.14 + 0.02 * Math.cos(cycle * 0.6)) + py,
+      fitUnit * (0.28 + 0.07 * tlWave) * wideBoost,
+      fitUnit * (0.056 + 0.018 * tlWave),
+      -0.98 + 0.04 * Math.sin(cycle * 0.5),
+      tlPrimaryIntensity
+    );
+
+    drawThermalOval(
+      width * (-0.01 + 0.012 * Math.cos(cycle * 0.8)) + px,
+      height * (0.21 + 0.018 * Math.sin(cycle * 0.5)) + py,
+      fitUnit * (0.23 + 0.05 * tlSecondaryIntensity) * wideBoost,
+      fitUnit * (0.046 + 0.012 * tlSecondaryIntensity),
+      -1.03,
+      tlSecondaryIntensity
+    );
+
+    // === BOTTOM-RIGHT CORNER: Single pulsing diagonal thermal oval (cropped at corner) ===
+    const brIntensity = 0.24 + 0.76 * brWave;
+
+    drawThermalOval(
+      width * (0.91 - 0.018 * brWave) - px,
+      height * (0.86 - 0.02 * brWave) - py,
+      fitUnit * (0.24 + 0.11 * brWave) * wideBoost,
+      fitUnit * (0.046 + 0.03 * brWave),
+      -0.84 + 0.03 * Math.cos(cycle * 0.5),
+      brIntensity
+    );
 
     ctx.globalCompositeOperation = "source-over";
   }
@@ -116,10 +129,9 @@
     if (now - lastFrameTime < minDelta) return;
     lastFrameTime = now;
 
-    // Dampened mouse parallax (0.04 damping)
+    // Dampened mouse parallax (kept internal to canvas so canvas always fits 100vw x 100vh)
     currentMouseX += (targetMouseX - currentMouseX) * 0.04;
     currentMouseY += (targetMouseY - currentMouseY) * 0.04;
-    canvas.style.transform = `translate3d(${currentMouseX.toFixed(2)}px, ${currentMouseY.toFixed(2)}px, 0)`;
 
     drawFrame(now);
   }
@@ -128,8 +140,8 @@
     if (reduceMotionQuery.matches || isThrottled) return;
     const nx = e.clientX / window.innerWidth - 0.5;
     const ny = e.clientY / window.innerHeight - 0.5;
-    targetMouseX = -nx * 24;
-    targetMouseY = -ny * 24;
+    targetMouseX = -nx * 22;
+    targetMouseY = -ny * 22;
   }, { passive: true });
 
   window.addEventListener("resize", resize);
