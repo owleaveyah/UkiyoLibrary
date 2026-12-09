@@ -272,22 +272,31 @@
         </div>
       `;
 
-      // Subtle 3D tilt when centered or in grid mode on ready cards
+      // Subtle 3D tilt (blended cleanly via data attributes in Crate mode, or directly in Grid mode)
       card.addEventListener("pointermove", (e) => {
-        if (!isLive || reduceMotionQuery.matches || crateViewport.classList.contains("is-dragging")) return;
-        if (state.view === "crate" && !card.classList.contains("is-centered")) return;
+        if (!isLive || reduceMotionQuery.matches || isPointerDown) return;
         const rect = card.getBoundingClientRect();
         const x = (e.clientX - rect.left) / rect.width - 0.5;
         const y = (e.clientY - rect.top) / rect.height - 0.5;
-        const rotateY = (x * 12).toFixed(2);
-        const rotateX = (-y * 12).toFixed(2);
-        const scale = state.view === "crate" ? 1.12 : 1.02;
-        const tz = state.view === "crate" ? "translateZ(60px)" : "";
-        card.style.transform = `perspective(1200px) ${tz} rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(${scale})`;
+        const rotateY = (x * 10).toFixed(2);
+        const rotateX = (-y * 10).toFixed(2);
+        if (state.view === "grid") {
+          card.style.transform = `perspective(1200px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+        } else if (card.classList.contains("is-centered")) {
+          card.dataset.tiltX = rotateX;
+          card.dataset.tiltY = rotateY;
+          updateCenteredCard();
+        }
       });
 
       card.addEventListener("pointerleave", () => {
-        card.style.transform = "";
+        if (state.view === "grid") {
+          card.style.transform = "";
+        } else {
+          delete card.dataset.tiltX;
+          delete card.dataset.tiltY;
+          updateCenteredCard();
+        }
       });
 
       card.addEventListener("click", () => {
@@ -335,9 +344,50 @@
     }
   }
 
-  // === HORIZONTAL 3D CAROUSEL SCROLL & ACTIVE SPOTLIGHT ===
+  // === HORIZONTAL 3D CAROUSEL SCROLL & CONTINUOUS COVER-FLOW PHYSICS ===
   let scrollTicking = false;
   let didDragRecently = false;
+  let targetScrollLeft = 0;
+  let glideRafId = null;
+
+  function clampScroll(val) {
+    const maxScroll = Math.max(0, (crateViewport.scrollWidth || 0) - crateViewport.clientWidth);
+    if (maxScroll === 0) return Math.max(0, val);
+    return Math.max(0, Math.min(maxScroll, val));
+  }
+
+  function startGlideTo(nextTarget) {
+    targetScrollLeft = clampScroll(nextTarget);
+    if (reduceMotionQuery.matches) {
+      crateViewport.scrollLeft = targetScrollLeft;
+      updateCenteredCard();
+      return;
+    }
+    if (glideRafId !== null) return;
+
+    function stepGlide() {
+      const current = crateViewport.scrollLeft;
+      const diff = targetScrollLeft - current;
+      if (Math.abs(diff) < 0.6) {
+        crateViewport.scrollLeft = targetScrollLeft;
+        glideRafId = null;
+        updateCenteredCard();
+        return;
+      }
+      crateViewport.scrollLeft = current + diff * 0.16;
+      updateCenteredCard();
+      glideRafId = requestAnimationFrame(stepGlide);
+    }
+
+    glideRafId = requestAnimationFrame(stepGlide);
+  }
+
+  function stopGlide() {
+    if (glideRafId !== null) {
+      cancelAnimationFrame(glideRafId);
+      glideRafId = null;
+    }
+  }
 
   function updateActiveIndicators(index, list) {
     const activeStudent = list[index] || list[0];
@@ -353,8 +403,7 @@
     readoutName.textContent = activeStudent.name;
     if (changed && !reduceMotionQuery.matches) {
       readoutName.classList.remove("is-animating");
-      void readoutName.offsetWidth;
-      readoutName.classList.add("is-animating");
+      requestAnimationFrame(() => readoutName.classList.add("is-animating"));
     }
 
     const isReady = Boolean(activeStudent.url);
@@ -367,7 +416,10 @@
     const cards = collectionEl.querySelectorAll(".journal-card");
     cards.forEach((c, i) => {
       c.classList.toggle("is-centered", i === index);
-      if (i !== index) c.style.transform = "";
+      if (i !== index) {
+        delete c.dataset.tiltX;
+        delete c.dataset.tiltY;
+      }
     });
 
     const chips = azRail.querySelectorAll(".az-chip");
@@ -380,19 +432,42 @@
     const cards = Array.from(collectionEl.querySelectorAll(".journal-card"));
     if (!cards.length) return;
 
-    const vpRect = crateViewport.getBoundingClientRect();
-    const vpCenter = vpRect.left + vpRect.width / 2;
+    // Use untransformed layout coordinates (offsetLeft / offsetWidth) so transforms never cause jitter loops
+    const vpCenter = crateViewport.scrollLeft + crateViewport.clientWidth / 2;
+    const step = (cards[0].offsetWidth || 268) + 20;
 
     let closestIdx = 0;
     let closestDist = Infinity;
 
     cards.forEach((card, idx) => {
-      const rect = card.getBoundingClientRect();
-      const cardCenter = rect.left + rect.width / 2;
-      const dist = Math.abs(cardCenter - vpCenter);
-      if (dist < closestDist) {
-        closestDist = dist;
+      const cardCenter = card.offsetLeft + (card.offsetWidth || 268) / 2;
+      const delta = cardCenter - vpCenter;
+      const absDelta = Math.abs(delta);
+      if (absDelta < closestDist) {
+        closestDist = absDelta;
         closestIdx = idx;
+      }
+
+      if (!reduceMotionQuery.matches) {
+        const norm = Math.max(-1.6, Math.min(1.6, delta / step));
+        const absNorm = Math.min(1, Math.abs(norm));
+        const smooth = absNorm * absNorm * (3 - 2 * absNorm); // 0 at center, 1 off-center
+        const focus = 1 - smooth; // 1 at center, 0 off-center
+
+        const scale = 0.89 + focus * 0.21;
+        const tz = focus * 54;
+        const rotZ = -8.5 * smooth;
+        const rotY = 18 * Math.sin(norm * (Math.PI * 0.5));
+        const tiltX = Number(card.dataset.tiltX || 0) * focus;
+        const tiltY = Number(card.dataset.tiltY || 0) * focus;
+
+        card.style.transform = `translate3d(0, 0, ${tz.toFixed(1)}px) rotateZ(${rotZ.toFixed(2)}deg) rotateY(${(rotY + tiltY).toFixed(2)}deg) rotateX(${tiltX.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+
+        const isReady = card.dataset.ready === "true";
+        card.style.opacity = (isReady ? 0.82 + focus * 0.18 : 0.5 + focus * 0.22).toFixed(3);
+      } else {
+        card.style.transform = "";
+        card.style.opacity = "";
       }
     });
 
@@ -412,8 +487,8 @@
     }
 
     const left =
-      target.offsetLeft - crateViewport.clientWidth / 2 + target.offsetWidth / 2;
-    crateViewport.scrollTo({ left, behavior: "smooth" });
+      target.offsetLeft - crateViewport.clientWidth / 2 + (target.offsetWidth || 268) / 2;
+    startGlideTo(left);
   }
 
   readabilityBadge.addEventListener("click", () => {
@@ -427,7 +502,7 @@
   });
 
   crateViewport.addEventListener("scroll", () => {
-    if (scrollTicking) return;
+    if (glideRafId !== null || scrollTicking) return;
     scrollTicking = true;
     requestAnimationFrame(() => {
       updateCenteredCard();
@@ -437,21 +512,28 @@
 
   crateViewport.addEventListener("wheel", (e) => {
     if (state.view !== "crate") return;
-    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+    const primaryDelta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+    if (primaryDelta !== 0) {
       e.preventDefault();
-      crateViewport.scrollLeft += e.deltaY * 1.15;
+      const base = glideRafId !== null ? targetScrollLeft : crateViewport.scrollLeft;
+      startGlideTo(base + primaryDelta * 1.1);
     }
   }, { passive: false });
 
   let isPointerDown = false;
   let dragStartX = 0;
   let dragStartScroll = 0;
+  let lastDragX = 0;
+  let dragVelocity = 0;
 
   crateViewport.addEventListener("pointerdown", (e) => {
     if (state.view !== "crate" || e.button !== 0) return;
+    stopGlide();
     isPointerDown = true;
     didDragRecently = false;
     dragStartX = e.clientX;
+    lastDragX = e.clientX;
+    dragVelocity = 0;
     dragStartScroll = crateViewport.scrollLeft;
     crateViewport.classList.add("is-dragging");
   });
@@ -459,22 +541,35 @@
   window.addEventListener("pointermove", (e) => {
     if (!isPointerDown) return;
     const dx = e.clientX - dragStartX;
+    dragVelocity = e.clientX - lastDragX;
+    lastDragX = e.clientX;
     if (Math.abs(dx) > 6) {
       didDragRecently = true;
     }
-    crateViewport.scrollLeft = dragStartScroll - dx;
+    crateViewport.scrollLeft = clampScroll(dragStartScroll - dx);
+    targetScrollLeft = crateViewport.scrollLeft;
+    updateCenteredCard();
   });
 
   window.addEventListener("pointerup", () => {
     if (!isPointerDown) return;
     isPointerDown = false;
     crateViewport.classList.remove("is-dragging");
+    if (Math.abs(dragVelocity) > 1.5) {
+      startGlideTo(crateViewport.scrollLeft - dragVelocity * 8);
+    }
     if (didDragRecently) {
       setTimeout(() => {
         didDragRecently = false;
       }, 60);
     }
   });
+
+  window.addEventListener("resize", () => {
+    if (state.view === "crate") {
+      requestAnimationFrame(() => updateCenteredCard());
+    }
+  }, { passive: true });
 
   shelfPrevBtn.addEventListener("click", () => {
     scrollToCardIndex(Math.max(0, state.activeIndex - 1));
@@ -489,10 +584,16 @@
   function setViewMode(view) {
     state.view = view;
     const isGrid = view === "grid";
+    stopGlide();
     crateStage.classList.toggle("is-grid", isGrid);
     viewCrateBtn.classList.toggle("is-active", !isGrid);
     viewGridBtn.classList.toggle("is-active", isGrid);
-    if (!isGrid) {
+    if (isGrid) {
+      collectionEl.querySelectorAll(".journal-card").forEach((c) => {
+        c.style.transform = "";
+        c.style.opacity = "";
+      });
+    } else {
       requestAnimationFrame(() => scrollToCardIndex(state.activeIndex));
     }
   }
@@ -501,15 +602,22 @@
   viewGridBtn.addEventListener("click", () => setViewMode("grid"));
 
   // === FILTERS & SEARCH ===
+  function resetShelfScroll() {
+    stopGlide();
+    targetScrollLeft = 0;
+    if (state.view === "crate") {
+      crateViewport.scrollLeft = 0;
+      requestAnimationFrame(() => updateCenteredCard());
+    }
+  }
+
   filterPills.forEach((pill) => {
     pill.addEventListener("click", () => {
       state.filter = pill.dataset.filter;
       filterPills.forEach((p) => p.classList.toggle("is-active", p === pill));
       state.activeIndex = 0;
       renderCards();
-      if (state.view === "crate") {
-        crateViewport.scrollTo({ left: 0, behavior: "smooth" });
-      }
+      resetShelfScroll();
     });
   });
 
@@ -517,9 +625,7 @@
     state.search = searchInput.value;
     state.activeIndex = 0;
     renderCards();
-    if (state.view === "crate") {
-      crateViewport.scrollTo({ left: 0, behavior: "auto" });
-    }
+    resetShelfScroll();
   });
 
   resetFiltersBtn.addEventListener("click", () => {

@@ -646,7 +646,6 @@ body {
   overflow-x: auto;
   overflow-y: visible;
   padding: 44px 0 48px;
-  scroll-snap-type: x proximity;
   scrollbar-width: none;
   cursor: grab;
   outline: none;
@@ -659,7 +658,6 @@ body {
 
 .crate-viewport.is-dragging {
   cursor: grabbing;
-  scroll-snap-type: none;
 }
 
 .crate-track {
@@ -753,21 +751,25 @@ body {
   background: rgba(20, 9, 38, 0.82);
   border: 1.5px solid rgba(255, 209, 102, 0.28);
   box-shadow: var(--shadow-card-float);
-  scroll-snap-align: center;
   cursor: pointer;
   overflow: hidden;
   user-select: none;
   transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
   transition:
-    transform 0.55s var(--spring-ease),
-    border-color 0.35s ease,
-    box-shadow 0.45s var(--spring-ease),
-    opacity 0.35s ease;
+    border-color 0.28s ease,
+    box-shadow 0.32s ease;
 }
 
 .crate-stage.is-grid .journal-card {
   flex: initial;
   width: 100%;
+  transition:
+    transform 0.45s var(--spring-ease),
+    border-color 0.28s ease,
+    box-shadow 0.35s var(--spring-ease),
+    opacity 0.28s ease;
 }
 
 .journal-card[data-aura="amber"] {
@@ -788,9 +790,8 @@ body {
     rgba(20, 9, 38, 0.85);
 }
 
-/* Resting diagonal slant in 3D carousel */
+/* Fallback resting angle for reduced-motion; live motion is interpolated per-frame in JS */
 .crate-stage:not(.is-grid) .journal-card {
-  transform: rotateZ(-10deg) rotateY(22deg) scale(0.9);
   opacity: 0.84;
 }
 
@@ -799,21 +800,14 @@ body {
   cursor: default;
 }
 
-.crate-stage:not(.is-grid) .journal-card[data-ready="false"] {
-  opacity: 0.55;
-}
-
-/* Center Focus Snap */
+/* Center Focus Highlight */
 .crate-stage:not(.is-grid) .journal-card.is-centered {
-  opacity: 1;
-  transform: rotateZ(0deg) rotateY(0deg) translateZ(60px) scale(1.12);
   border-color: rgba(255, 209, 102, 0.82);
   box-shadow: var(--shadow-aura-glow), var(--shadow-card-float);
   z-index: 5;
 }
 
 .crate-stage:not(.is-grid) .journal-card[data-ready="false"].is-centered {
-  opacity: 0.72;
   border-color: rgba(157, 78, 221, 0.65);
   box-shadow: 0 0 28px rgba(107, 33, 168, 0.45), var(--shadow-card-float);
 }
