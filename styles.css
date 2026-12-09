@@ -354,6 +354,35 @@ body {
   padding: 6px 0 20px;
 }
 
+.shelf-heading-bar {
+  max-width: 1360px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 6px 24px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.shelf-heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.shelf-sub-label {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--accent-molten-gold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .carousel-zone {
   position: relative;
   width: 100%;

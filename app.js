@@ -261,7 +261,7 @@
 
         <div class="card-identity">
           <h3 class="student-name">${student.name}</h3>
-          <p class="student-subtitle">Field Study &amp; Seminar Journal</p>
+          <p class="student-subtitle">Seminars &amp; Field Studies Journal</p>
         </div>
       `;
 
@@ -547,19 +547,19 @@
       {
         frontKicker: `BATCH BSEMC 4A // ENTRY #${student.id}`,
         frontTitle: student.name,
-        frontBody: "Field Study & Seminar Learning Journal. Click edges or drag corners to flip through the pages.",
+        frontBody: "Seminars & Field Studies Journal. Click edges or drag corners to flip through the pages.",
         frontFooterLeft: "PAGE 01",
         frontFooterRight: "CLICK TO FLIP →",
         backKicker: "INSIDE COVER",
         backTitle: "Archive Metadata",
-        backBody: `Compiled in the Ukiyo-BSEMC Library of Journals. Indexed alphabetically (A–Z) under entry #${student.id}.`,
+        backBody: `Compiled in Ukiyo Cuadro — BSEMC 4A Journals. Indexed alphabetically (A–Z) under entry #${student.id}.`,
         backFooterLeft: "PAGE 02",
         backFooterRight: student.aura.toUpperCase() + " AURA"
       },
       {
-        frontKicker: "SECTION 01 // FIELD STUDY",
+        frontKicker: "SECTION 01 // SEMINARS & FIELD STUDIES",
         frontTitle: "Industry Immersion",
-        frontBody: "Captures studio visits, production workflows, and creative technology insights gathered during the BSEMC 4A field study.",
+        frontBody: "Captures studio visits, seminar talks, production workflows, and creative technology insights gathered during BSEMC 4A Seminars & Field Studies.",
         frontFooterLeft: "PAGE 03",
         frontFooterRight: "FLIP FORWARD →",
         backKicker: "SECTION 02 // SEMINAR NOTES",
