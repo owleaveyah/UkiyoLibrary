@@ -738,18 +738,18 @@ body {
   }
 }
 
-/* === JOURNAL CARD (3D TILTED SPINE + WRAPPED CHARM) === */
+/* === FULL-BLEED JOURNAL COVER CARD === */
 .journal-card {
   position: relative;
   flex: 0 0 268px;
-  aspect-ratio: 3 / 4;
-  border-radius: 24px;
-  padding: 18px;
+  aspect-ratio: 339 / 480;
+  border-radius: 14px;
+  padding: 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background: rgba(20, 9, 38, 0.82);
-  border: 1.5px solid rgba(255, 209, 102, 0.28);
+  background: rgba(20, 9, 38, 0.88);
+  border: 1.5px solid rgba(255, 209, 102, 0.3);
   box-shadow: var(--shadow-card-float);
   cursor: pointer;
   overflow: hidden;
@@ -815,10 +815,11 @@ body {
 .active-ink-ring {
   position: absolute;
   inset: -4px;
-  border-radius: 26px;
+  border-radius: 18px;
   pointer-events: none;
   opacity: 0;
-  border: 2px dashed rgba(255, 209, 102, 0.6);
+  z-index: 4;
+  border: 2px dashed rgba(255, 209, 102, 0.65);
   transition: opacity 0.35s ease;
 }
 
@@ -874,9 +875,56 @@ body {
   outline-offset: 4px;
 }
 
-.card-topbar {
-  position: relative;
+/* Full-bleed cover image & subtle physical spine highlight */
+.journal-cover-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.journal-card.has-cover-img .journal-cover-img {
+  opacity: 1;
+}
+
+.journal-card.has-cover-img .card-cover-fallback {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.book-spine-sheen {
+  position: absolute;
+  inset: 0;
   z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(7, 4, 13, 0.42) 0%,
+    rgba(255, 255, 255, 0.16) 3.5%,
+    rgba(7, 4, 13, 0.18) 7%,
+    transparent 15%
+  );
+}
+
+/* Fallback cover shown only for pending or unavailable FlipHTML5 covers */
+.card-cover-fallback {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: opacity 0.25s ease;
+}
+
+.fallback-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -890,172 +938,25 @@ body {
   color: var(--accent-molten-gold);
 }
 
-.status-pill {
-  font-size: 0.66rem;
+.fallback-status {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  padding: 5px 10px;
-  border-radius: 9999px;
-  white-space: nowrap;
-}
-
-.status-pill.is-live {
-  background: var(--accent-solar-amber);
-  color: var(--text-on-gold);
-  box-shadow: 0 0 16px rgba(255, 158, 0, 0.35);
-}
-
-.status-pill.is-pending {
-  background: var(--bg-nebula-plum);
   color: var(--text-muted);
-  border: 1px solid rgba(157, 78, 221, 0.3);
 }
 
-/* === 3D FLOATING BOOK CHARM === */
-.charm-stage {
-  position: relative;
-  z-index: 2;
+.fallback-center {
   flex: 1;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  perspective: 900px;
-}
-
-.charm-ring {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  border: 2.5px solid rgba(255, 209, 102, 0.72);
-  box-shadow: 0 0 12px rgba(255, 209, 102, 0.35), inset 0 0 6px rgba(255, 255, 255, 0.35);
-  margin-bottom: -7px;
-  position: relative;
-  z-index: 1;
-}
-
-.charm-ring::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: -9px;
-  transform: translateX(-50%);
-  width: 2px;
-  height: 10px;
-  background: linear-gradient(180deg, #FFD166, #9D4EDD);
-}
-
-.mini-book {
-  position: relative;
-  width: 142px;
-  height: 196px;
-  transform-style: preserve-3d;
-  transition: transform 0.55s var(--spring-ease);
-}
-
-.journal-card[data-ready="true"]:hover .mini-book {
-  transform: translateY(-4px);
-}
-
-.mini-book-pages {
-  position: absolute;
-  inset: 5px 4px 5px 10px;
-  border-radius: 4px 10px 10px 4px;
-  background: linear-gradient(135deg, #FFF3B0 0%, #FFD166 55%, #FF9E00 100%);
-  box-shadow: inset -6px 0 14px rgba(11, 5, 20, 0.25), 0 8px 20px rgba(255, 158, 0, 0.28);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 14px;
-  gap: 8px;
-}
-
-.mini-page-line {
-  height: 3px;
-  border-radius: 99px;
-  background: rgba(11, 5, 20, 0.28);
-}
-
-.mini-page-line.short { width: 62%; }
-
-.mini-book-cover {
-  position: absolute;
-  inset: 0;
-  border-radius: 6px 12px 12px 6px;
-  overflow: hidden;
-  transform-origin: left center;
-  transform-style: preserve-3d;
-  transition: transform 0.6s var(--spring-ease);
-  background: linear-gradient(155deg, rgba(36, 16, 66, 0.96) 0%, rgba(7, 4, 13, 0.98) 100%);
-  border: 1.5px solid rgba(255, 209, 102, 0.55);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.65), inset 0 0 18px rgba(157, 78, 221, 0.28);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 12px;
-}
-
-.mini-book-cover::before {
-  content: "";
-  position: absolute;
-  left: 8px;
-  top: 8px;
-  bottom: 8px;
-  width: 2px;
-  z-index: 3;
-  background: linear-gradient(180deg, transparent, rgba(255, 209, 102, 0.65), transparent);
-}
-
-.mini-book-cover-img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: 2;
-  opacity: 0;
-  transition: opacity 0.35s ease;
-  pointer-events: none;
-}
-
-.mini-book-cover.has-cover-img {
-  padding: 0;
-  border-color: rgba(255, 209, 102, 0.72);
-}
-
-.mini-book-cover.has-cover-img .mini-book-cover-img {
-  opacity: 1;
-}
-
-.mini-book-cover.has-cover-img .charm-iso-frame {
-  opacity: 0;
-}
-
-.mini-book-cover.has-cover-img::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-  background: linear-gradient(
-    90deg,
-    rgba(7, 4, 13, 0.38) 0%,
-    rgba(255, 255, 255, 0.14) 8%,
-    transparent 20%,
-    transparent 100%
-  );
-}
-
-.journal-card[data-ready="true"]:hover .mini-book-cover,
-.journal-card[data-ready="true"].is-centered .mini-book-cover {
-  transform: rotateY(-25deg);
 }
 
 .charm-iso-frame {
-  width: 60px;
-  height: 60px;
+  width: 70px;
+  height: 70px;
   border: 1.5px solid rgba(255, 209, 102, 0.65);
   transform: rotate(45deg);
   display: flex;
@@ -1068,15 +969,13 @@ body {
 .charm-monogram {
   transform: rotate(-45deg);
   font-family: var(--font-display);
-  font-size: 1.2rem;
+  font-size: 1.35rem;
   font-weight: 800;
   color: var(--accent-cream-spark);
   letter-spacing: -0.02em;
 }
 
-.card-identity {
-  position: relative;
-  z-index: 2;
+.fallback-identity {
   padding-top: 10px;
   border-top: 1px solid rgba(255, 209, 102, 0.14);
 }
@@ -1084,7 +983,7 @@ body {
 .student-name {
   margin: 0 0 3px;
   font-family: var(--font-display);
-  font-size: 1.18rem;
+  font-size: 1.15rem;
   font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--text-primary);
@@ -1096,7 +995,7 @@ body {
 
 .student-subtitle {
   margin: 0;
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   color: var(--text-muted);
 }
 

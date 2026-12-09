@@ -249,51 +249,39 @@
 
       card.innerHTML = `
         <span class="active-ink-ring" aria-hidden="true"></span>
-        <div class="card-topbar">
-          <span class="card-index">${student.id}</span>
-          <span class="status-pill ${isLive ? "is-live" : "is-pending"}">
-            ${isLive ? "OPEN FLIPBOOK ↗" : "ARCHIVING SOON"}
-          </span>
-        </div>
-
-        <div class="charm-stage">
-          <div class="charm-ring" aria-hidden="true"></div>
-          <div class="mini-book" aria-hidden="true">
-            <div class="mini-book-pages">
-              <span class="mini-page-line"></span>
-              <span class="mini-page-line short"></span>
-              <span class="mini-page-line"></span>
-              <span class="mini-page-line short"></span>
-            </div>
-            <div class="mini-book-cover">
-              ${
-                coverUrl
-                  ? `<img class="mini-book-cover-img" src="${coverUrl}" alt="" loading="lazy" />`
-                  : ""
-              }
-              <div class="charm-iso-frame">
-                <span class="charm-monogram">${monogram}</span>
-              </div>
+        <span class="book-spine-sheen" aria-hidden="true"></span>
+        ${
+          coverUrl
+            ? `<img class="journal-cover-img" src="${coverUrl}" alt="${student.name} Seminars and Field Studies Journal cover" loading="lazy" />`
+            : ""
+        }
+        <div class="card-cover-fallback" aria-hidden="${coverUrl ? "true" : "false"}">
+          <div class="fallback-top">
+            <span class="card-index">${student.id}</span>
+            <span class="fallback-status">${isLive ? "COVER PENDING" : "COMING SOON"}</span>
+          </div>
+          <div class="fallback-center">
+            <div class="charm-iso-frame">
+              <span class="charm-monogram">${monogram}</span>
             </div>
           </div>
-        </div>
-
-        <div class="card-identity">
-          <h3 class="student-name">${student.name}</h3>
-          <p class="student-subtitle">Seminars &amp; Field Studies Journal</p>
+          <div class="fallback-identity">
+            <h3 class="student-name">${student.name}</h3>
+            <p class="student-subtitle">Seminars &amp; Field Studies Journal</p>
+          </div>
         </div>
       `;
 
-      const coverImgs = card.querySelectorAll(".mini-book-cover-img");
+      const coverImgs = card.querySelectorAll(".journal-cover-img");
       coverImgs.forEach((img) => {
-        if (img.complete && img.naturalWidth > 0 && img.parentNode) {
-          img.parentNode.classList.add("has-cover-img");
+        if (img.complete && img.naturalWidth > 0) {
+          card.classList.add("has-cover-img");
         }
         img.addEventListener("load", () => {
-          if (img.parentNode) img.parentNode.classList.add("has-cover-img");
+          card.classList.add("has-cover-img");
         });
         img.addEventListener("error", () => {
-          if (img.parentNode) img.parentNode.classList.remove("has-cover-img");
+          card.classList.remove("has-cover-img");
           img.style.display = "none";
         });
       });
