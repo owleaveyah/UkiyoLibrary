@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ukiyo Cuadro — BSEMC 4A Journals</title>
-  <meta name="description" content="Batch BSEMC 4A — Ukiyo Cuadro Interactive Seminars & Field Studies Journal Library (23 Entries, A–Z)." />
+  <title>Ukiyo Cuadro // 2026 — BSEMC 4A Journals</title>
+  <meta name="description" content="Ukiyo Cuadro — Batch BSEMC 4A Interactive Seminars & Field Studies Journal Library (23 Entries, A–Z)." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26,46 +26,18 @@
   </svg>
 
   <div class="app-shell" id="app-shell">
-    <!-- State 01: Header & Batch Identification -->
-    <header class="wireframe-header" id="top">
-      <div class="header-top-row">
-        <!-- Top-Left Title Lockup -->
-        <div class="batch-lockup">
-          <div class="batch-eyebrow-row">
-            <span class="nav-logo" id="nav-cube-slot" aria-hidden="true"></span>
-            <span class="batch-eyebrow">BATCH BSEMC 4A</span>
-            <span class="batch-tag">UKIYO CUADRO // 2026</span>
-          </div>
-          <h1 class="main-headline">UKIYO CUADRO — BSEMC 4A JOURNALS</h1>
-        </div>
+    <!-- Sticky Floating Glass Pill Navigation -->
+    <header class="nav-wrapper">
+      <nav class="nav-pill" aria-label="Primary navigation">
+        <a href="#top" class="brand-link" aria-label="Ukiyo Cuadro 2026 Home">
+          <span class="nav-logo" id="nav-cube-slot" aria-hidden="true"></span>
+          <span class="brand-wordmark">
+            <strong>UKIYO CUADRO</strong>
+            <span class="brand-divider">//</span>
+            <span class="brand-year">2026</span>
+          </span>
+        </a>
 
-        <!-- Top-Right Filter Pills & Layout Toggle -->
-        <div class="header-utilities">
-          <div class="filter-pills" role="group" aria-label="Filter journals">
-            <button class="filter-pill is-active" data-filter="all" type="button">
-              All <span class="pill-count" id="count-all">23</span>
-            </button>
-            <button class="filter-pill" data-filter="published" type="button">
-              Ready <span class="pill-count" id="count-published">9</span>
-            </button>
-            <button class="filter-pill" data-filter="pending" type="button">
-              Pending <span class="pill-count" id="count-pending">14</span>
-            </button>
-          </div>
-
-          <div class="view-toggle" role="group" aria-label="Layout mode">
-            <button class="view-btn is-active" id="view-crate-btn" data-view="crate" type="button" title="3D Angled Horizontal Carousel">
-              3D Shelf
-            </button>
-            <button class="view-btn" id="view-grid-btn" data-view="grid" type="button" title="Responsive Archive Grid">
-              Grid
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Centered Pill Search Bar directly beneath Main Headline -->
-      <div class="search-center-row">
         <div class="search-box">
           <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="11" cy="11" r="7" />
@@ -74,87 +46,172 @@
           <input
             id="search-input"
             type="search"
-            placeholder="Search (Last Name / Letter)"
+            placeholder="Search (Last Name / Letter)..."
             autocomplete="off"
             aria-label="Search by last name or starting letter"
           />
           <kbd class="search-kbd" title="Press / to focus search">/</kbd>
         </div>
-      </div>
+
+        <div class="filter-pills" role="group" aria-label="Filter journals">
+          <button class="filter-pill is-active" data-filter="all" type="button">
+            All <span class="pill-count" id="count-all">23</span>
+          </button>
+          <button class="filter-pill" data-filter="published" type="button">
+            Published <span class="pill-count" id="count-published">9</span>
+          </button>
+          <button class="filter-pill" data-filter="pending" type="button">
+            Coming Soon <span class="pill-count" id="count-pending">14</span>
+          </button>
+        </div>
+      </nav>
     </header>
 
-    <!-- Main 3D Angled Horizontal Carousel + Active Student Spotlight -->
-    <main class="carousel-main" id="library">
-      <div class="shelf-heading-bar">
-        <h2 class="shelf-heading">BSEMC 4A Journals</h2>
-        <span class="shelf-sub-label">Seminars &amp; Field Studies Journal • A–Z</span>
-      </div>
-      <section class="carousel-zone" aria-label="3D Angled Horizontal Journal Carousel">
+    <main id="top">
+      <!-- Hero Section ("Wrapped Story Intro" Vibe) -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-stage">
+          <!-- Concentric Thermal-Aura Ripples -->
+          <div class="aura-ripples" aria-hidden="true">
+            <span class="ripple r1"></span>
+            <span class="ripple r2"></span>
+            <span class="ripple r3"></span>
+          </div>
+
+          <!-- Volumetric Cube Light Rays -->
+          <div class="volumetric-rays" aria-hidden="true">
+            <span class="ray ray-1"></span>
+            <span class="ray ray-2"></span>
+            <span class="ray ray-3"></span>
+            <span class="ray ray-4"></span>
+            <span class="ray ray-5"></span>
+          </div>
+
+          <!-- Interactive 7-Cube Isometric Cluster -->
+          <div class="hero-cube-cluster" id="hero-cube-slot" role="img" aria-label="Ukiyo Cuadro 7-Cube Cosmic Prism Emblem"></div>
+        </div>
+
+        <div class="hero-copy">
+          <p class="hero-eyebrow">BATCH BSEMC 4A • FLOATING WORLD FRAME</p>
+          <h1 class="hero-title" id="hero-title">
+            <span class="hero-brand-text">UKIYO CUADRO</span>
+            <span class="hero-year-hollow" aria-label="2026">2026</span>
+          </h1>
+          <p class="hero-subtitle">Seminars &amp; Field Studies Journal • Interactive Flipbook Library</p>
+
+          <div class="hero-actions">
+            <button class="cta-primary" id="explore-btn" type="button">
+              Explore Journals <span aria-hidden="true">↓</span>
+            </button>
+            <span class="hero-meta-chip">
+              <span class="dot-live" aria-hidden="true"></span>
+              A–Z • 23 Journals • 9 Live Flipbooks
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Library Section (Previous Layout + Retained 3D Carousel & Spotlight Animations) -->
+      <section class="library-section" id="library" aria-labelledby="library-heading">
+        <div class="library-toolbar">
+          <div class="library-heading-group">
+            <span class="section-kicker">ARCHIVE SHELF // A → Z</span>
+            <h2 class="section-title" id="library-heading">BSEMC 4A Journals</h2>
+          </div>
+
+          <div class="library-controls">
+            <div class="active-readout" aria-live="polite">
+              <span class="readout-index" id="toolbar-index">#01</span>
+              <span class="readout-name" id="toolbar-name">ANCAJAS, M. C.</span>
+            </div>
+
+            <div class="view-toggle" role="group" aria-label="Layout mode">
+              <button class="view-btn is-active" id="view-crate-btn" data-view="crate" type="button" title="3D Angled Horizontal Carousel">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <rect x="2" y="4" width="4" height="12" rx="1" />
+                  <rect x="8" y="3" width="4" height="14" rx="1" />
+                  <rect x="14" y="4" width="4" height="12" rx="1" />
+                </svg>
+                Shelf
+              </button>
+              <button class="view-btn" id="view-grid-btn" data-view="grid" type="button" title="Responsive Archive Grid">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <rect x="3" y="3" width="6" height="6" rx="1.2" />
+                  <rect x="11" y="3" width="6" height="6" rx="1.2" />
+                  <rect x="3" y="11" width="6" height="6" rx="1.2" />
+                  <rect x="11" y="11" width="6" height="6" rx="1.2" />
+                </svg>
+                Grid
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Angled Horizontal Carousel -->
         <div class="crate-stage" id="crate-stage">
-          <button class="shelf-arrow shelf-prev" id="shelf-prev" type="button" aria-label="Previous journal">
+          <button class="shelf-arrow shelf-prev" id="shelf-prev" type="button" aria-label="Scroll to previous journal">
             <span aria-hidden="true">←</span>
           </button>
 
-          <div class="crate-viewport" id="crate-viewport" tabindex="0" aria-label="Horizontally scrollable 3D classmate journal shelf">
+          <div class="crate-viewport" id="crate-viewport" tabindex="0" aria-label="Horizontally scrollable 3D BSEMC 4A flipbook shelf">
             <div class="crate-track" id="journal-collection"></div>
           </div>
 
-          <button class="shelf-arrow shelf-next" id="shelf-next" type="button" aria-label="Next journal">
+          <button class="shelf-arrow shelf-next" id="shelf-next" type="button" aria-label="Scroll to next journal">
             <span aria-hidden="true">→</span>
           </button>
         </div>
 
         <!-- Empty Search State -->
         <div class="empty-state hidden" id="empty-state">
-          <p class="empty-title">No matching journals found</p>
+          <p class="empty-title">No matching journals in this orbit</p>
           <p class="empty-sub">Try another surname, starting letter, or switch back to <strong>All (23)</strong>.</p>
-          <button class="cta-secondary" id="reset-filters-btn" type="button">Reset Search &amp; Filters</button>
-        </div>
-      </section>
-
-      <!-- Active Student Spotlight & Readability Status Indicator -->
-      <section class="spotlight-section" id="spotlight-section" aria-live="polite">
-        <div class="spotlight-card">
-          <div class="spotlight-meta-row">
-            <span class="spotlight-index" id="readout-index">#01</span>
-            <span class="spotlight-label">BSEMC 4A JOURNALS • ACTIVE ENTRY</span>
-          </div>
-
-          <div class="spotlight-name-wrap">
-            <h2 class="spotlight-name" id="readout-name">ANCAJAS, M. C.</h2>
-          </div>
-
-          <button class="readability-badge is-pending" id="readability-badge" type="button">
-            ⏳ JOURNAL NOT YET UPLOADED
-          </button>
+          <button class="cta-secondary" id="reset-filters-btn" type="button">Reset Filters</button>
         </div>
 
-        <!-- A–Z Quick-Jump Rail -->
-        <div class="az-rail-wrap" id="az-rail-wrap">
-          <div class="az-rail" id="az-rail" role="tablist" aria-label="Jump to classmate A to Z"></div>
+        <!-- Animated Spotlight & Readability Indicator + A–Z Rail -->
+        <div class="spotlight-section" id="spotlight-section" aria-live="polite">
+          <div class="spotlight-card">
+            <div class="spotlight-meta-row">
+              <span class="spotlight-index" id="readout-index">#01</span>
+              <span class="spotlight-label">BSEMC 4A JOURNALS • ACTIVE ENTRY</span>
+            </div>
+
+            <div class="spotlight-name-wrap">
+              <h3 class="spotlight-name" id="readout-name">ANCAJAS, M. C.</h3>
+            </div>
+
+            <button class="readability-badge is-pending" id="readability-badge" type="button">
+              ⏳ JOURNAL NOT YET UPLOADED
+            </button>
+          </div>
+
+          <div class="az-rail-wrap" id="az-rail-wrap">
+            <div class="az-rail-hint">
+              <span>Drag, scroll wheel, or use ← → keys to flip through the A–Z shelf</span>
+            </div>
+            <div class="az-rail" id="az-rail" role="tablist" aria-label="Jump to student A to Z"></div>
+          </div>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <p>UKIYO CUADRO • BSEMC 4A JOURNALS • SEMINARS &amp; FIELD STUDIES JOURNAL (A–Z)</p>
+      <p>UKIYO CUADRO // 2026 • BSEMC 4A Journals • Seminars &amp; Field Studies Journal (A–Z)</p>
     </footer>
   </div>
 
-  <!-- State 02: Focused Flipbook Reader Stage ("Once Selected") -->
+  <!-- Focused Flipbook Reader Modal -->
   <div class="modal-backdrop hidden" id="reader-modal" role="dialog" aria-modal="true" aria-labelledby="modal-student-name">
     <div class="reader-stage-shell">
-      <!-- Wrapped Top Segmented Story Progress Bar -->
-      <div class="story-progress-bar" id="story-progress-bar" aria-label="Classmate story navigation"></div>
+      <!-- Wrapped 2026 Top Segmented Story Progress Bar -->
+      <div class="story-progress-bar" id="story-progress-bar" aria-label="Journal story navigation"></div>
 
-      <!-- Centerpiece Flipbook Frame with Floating Top-Right Exit Control -->
       <div class="flipbook-container" id="flipbook-container">
-        <!-- Top-Right Floating Circular Exit Button (44px x 44px, Esc) -->
-        <button class="modal-exit-fab" id="modal-close-btn" type="button" aria-label="Exit flipbook reader (Esc)" title="Close reader (Esc)">
+        <button class="modal-exit-fab" id="modal-close-btn" type="button" aria-label="Close reader (Esc)" title="Close reader (Esc)">
           <span aria-hidden="true">×</span>
         </button>
 
-        <!-- Frame Header -->
         <div class="flipbook-frame-header">
           <div class="modal-student-meta">
             <span class="modal-index" id="modal-index">#02</span>
@@ -165,7 +222,7 @@
           </div>
 
           <div class="modal-actions">
-            <div class="reader-mode-switch" id="reader-mode-switch" role="group" aria-label="Reader mode">
+            <div class="reader-mode-switch" id="reader-mode-switch" role="group" aria-label="Reader view mode">
               <button class="mode-btn is-active" data-mode="embed" type="button">FlipHTML5 Live</button>
               <button class="mode-btn" data-mode="preview3d" type="button">3D Page-Flipper</button>
             </div>
@@ -175,23 +232,22 @@
             </a>
 
             <div class="modal-nav-pair">
-              <button class="modal-nav-btn" id="modal-prev-btn" type="button" aria-label="Previous classmate">← Prev</button>
-              <button class="modal-nav-btn" id="modal-next-btn" type="button" aria-label="Next classmate">Next →</button>
+              <button class="modal-nav-btn" id="modal-prev-btn" type="button" aria-label="Previous journal">← Prev</button>
+              <button class="modal-nav-btn" id="modal-next-btn" type="button" aria-label="Next journal">Next →</button>
             </div>
           </div>
         </div>
 
-        <!-- Viewport inside Prism Frame -->
         <div class="flipbook-viewport">
-          <!-- Live FlipHTML5 Embed -->
+          <!-- Live FlipHTML5 Frame -->
           <div class="embed-frame-wrap" id="embed-frame-wrap">
             <div class="iframe-loading" id="iframe-loading">
               <span class="loading-spinner" aria-hidden="true"></span>
-              <span>Loading FlipHTML5 Publication...</span>
+              <span>Summoning FlipHTML5 Journal...</span>
             </div>
             <iframe
               id="flipbook-iframe"
-              title="Classmate FlipHTML5 Journal"
+              title="Seminars and Field Studies FlipHTML5 Journal"
               allow="fullscreen; autoplay"
               allowfullscreen
               loading="lazy"
@@ -202,31 +258,31 @@
             </div>
           </div>
 
-          <!-- Interactive 3D Page-Flipper -->
+          <!-- Companion Interactive 3D Page-Flipper -->
           <div class="preview3d-wrap hidden" id="preview3d-wrap">
             <div class="book3d-stage" id="book3d-stage">
               <div class="book3d" id="book3d"></div>
             </div>
           </div>
 
-          <!-- Pending Fallback (if navigated via story bar) -->
+          <!-- Stylized "Pending" Wrapped Aura Card -->
           <div class="pending-stage hidden" id="pending-stage">
             <div class="pending-aura-card">
               <span class="pending-badge">⏳ JOURNAL NOT YET UPLOADED</span>
               <div class="pending-monogram" id="pending-monogram">AC</div>
               <h3 class="pending-name" id="pending-name">ANCAJAS, M. C.</h3>
               <p class="pending-desc">
-                This classmate's Seminars &amp; Field Studies Journal is pending upload.
+                This Seminars &amp; Field Studies Journal is currently being finalized and will join the live Ukiyo Cuadro archive soon.
               </p>
               <button class="cta-primary" id="jump-next-published-btn" type="button">
-                Jump to Next Ready Journal →
+                Jump to Next Published Journal →
               </button>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Bottom Action Bar: ◀ CLICK TO FLIP THROUGH THE PAGES ▶ -->
+      <!-- Bottom Action Bar -->
       <div class="bottom-flip-bar" id="bottom-flip-bar">
         <button class="flip-edge-btn" id="book3d-prev" type="button" aria-label="Flip page backward">◀</button>
         <button class="flip-prompt-pill" id="flip-prompt-btn" type="button">

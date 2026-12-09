@@ -1,5 +1,6 @@
 /**
- * Ukiyo Cuadro × BSEMC 4A — Interactive A–Z 3D Carousel & Flipbook Library
+ * Ukiyo Cuadro // 2026 — BSEMC 4A Journals
+ * Hero + Floating Pill Layout with 3D Angled Carousel & Spotlight Animations
  */
 (function () {
   const rawClassmates = Array.isArray(window.UKIYOCUADRO_CLASSMATES)
@@ -25,6 +26,8 @@
   // DOM References
   const appShell = document.getElementById("app-shell");
   const navCubeSlot = document.getElementById("nav-cube-slot");
+  const heroCubeSlot = document.getElementById("hero-cube-slot");
+  const exploreBtn = document.getElementById("explore-btn");
   const searchInput = document.getElementById("search-input");
   const filterPills = Array.from(document.querySelectorAll(".filter-pill"));
   const viewCrateBtn = document.getElementById("view-crate-btn");
@@ -40,11 +43,13 @@
   const emptyState = document.getElementById("empty-state");
   const resetFiltersBtn = document.getElementById("reset-filters-btn");
 
+  const toolbarIndex = document.getElementById("toolbar-index");
+  const toolbarName = document.getElementById("toolbar-name");
   const readoutIndex = document.getElementById("readout-index");
   const readoutName = document.getElementById("readout-name");
   const readabilityBadge = document.getElementById("readability-badge");
 
-  // Modal DOM (State 02)
+  // Modal DOM
   const modal = document.getElementById("reader-modal");
   const storyProgressBar = document.getElementById("story-progress-bar");
   const modalIndex = document.getElementById("modal-index");
@@ -102,7 +107,6 @@
       if (!query) return true;
 
       const normName = normalizeText(item.name);
-      // Single letter matches starting letter of surname (Wireframe: "Search (Last Name / Letter)")
       if (query.length === 1 && /^[a-z]$/.test(query)) {
         return normName.startsWith(query);
       }
@@ -111,12 +115,12 @@
   }
 
   // === 7-CUBE ISOMETRIC SVG EMBLEM ===
-  function createSevenCubeLogoSVG(idPrefix) {
+  function createSevenCubeLogoSVG(idPrefix, interactive) {
     const cx = 140;
     const cy = 138;
     const orbitDist = 66;
 
-    function cubeMarkup(x, y, r, isCenter) {
+    function cubeMarkup(x, y, r, isCenter, cls) {
       const dx = r * 0.866;
       const dy = r * 0.5;
       const topPts = `${x},${y - r} ${x + dx},${y - dy} ${x},${y} ${x - dx},${y - dy}`;
@@ -127,7 +131,7 @@
       const rightFill = `url(#${idPrefix}-lit-right)`;
 
       return `
-        <g>
+        <g class="${cls}">
           <polygon points="${topPts}" fill="${topFill}" stroke="#FFF3B0" stroke-width="1.5" stroke-linejoin="round" />
           <polygon points="${leftPts}" fill="${leftFill}" stroke="#FFD166" stroke-width="1.5" stroke-linejoin="round" />
           <polygon points="${rightPts}" fill="${rightFill}" stroke="#FFF3B0" stroke-width="1.5" stroke-linejoin="round" />
@@ -136,16 +140,17 @@
     }
 
     const anglesDeg = [-90, -150, -30, 150, 30, 90];
-    const orbitMarkup = anglesDeg.map((deg) => {
+    const orbitMarkup = anglesDeg.map((deg, idx) => {
       const rad = (deg * Math.PI) / 180;
       const x = +(cx + Math.cos(rad) * orbitDist).toFixed(1);
       const y = +(cy + Math.sin(rad) * orbitDist).toFixed(1);
-      return { deg, markup: cubeMarkup(x, y, 22, false) };
+      const cls = interactive ? `cube-orbit cube-orbit-${idx + 1}` : "";
+      return { deg, markup: cubeMarkup(x, y, 22, false, cls) };
     });
 
     const backOrbits = orbitMarkup.filter((o) => o.deg < 0).map((o) => o.markup).join("");
     const frontOrbits = orbitMarkup.filter((o) => o.deg > 0).map((o) => o.markup).join("");
-    const centerCube = cubeMarkup(cx, cy, 31, true);
+    const centerCube = cubeMarkup(cx, cy, 31, true, "cube-center");
 
     return `
       <svg viewBox="0 0 280 276" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -206,6 +211,8 @@
       crateStage.classList.add("hidden");
       spotlightSection.classList.add("hidden");
       emptyState.classList.remove("hidden");
+      if (toolbarIndex) toolbarIndex.textContent = "--";
+      if (toolbarName) toolbarName.textContent = "NO MATCHES";
       return;
     }
 
@@ -238,7 +245,7 @@
         <div class="card-topbar">
           <span class="card-index">${student.id}</span>
           <span class="status-pill ${isLive ? "is-live" : "is-pending"}">
-            ${isLive ? "✦ READY" : "⏳ PENDING"}
+            ${isLive ? "OPEN FLIPBOOK ↗" : "ARCHIVING SOON"}
           </span>
         </div>
 
@@ -340,6 +347,8 @@
     const changed = state.lastSpotlightId !== activeStudent.id;
     state.lastSpotlightId = activeStudent.id;
 
+    if (toolbarIndex) toolbarIndex.textContent = `#${activeStudent.id}`;
+    if (toolbarName) toolbarName.textContent = activeStudent.name;
     readoutIndex.textContent = `#${activeStudent.id}`;
     readoutName.textContent = activeStudent.name;
     if (changed && !reduceMotionQuery.matches) {
@@ -476,7 +485,7 @@
     scrollToCardIndex(Math.min(list.length - 1, state.activeIndex + 1));
   });
 
-  // === VIEW SWITCH (3D SHELF VS GRID) ===
+  // === VIEW SWITCH (SHELF VS GRID) ===
   function setViewMode(view) {
     state.view = view;
     const isGrid = view === "grid";
@@ -523,7 +532,7 @@
     renderCards();
   });
 
-  // === STATE 02: FOCUSED FLIPBOOK READER STAGE ===
+  // === FOCUSED FLIPBOOK READER STAGE ===
   function buildStoryProgressBar(activeId) {
     storyProgressBar.innerHTML = "";
     const frag = document.createDocumentFragment();
@@ -585,7 +594,7 @@
         frontTitle: "Read Full FlipHTML5 Issue",
         frontBody: student.url
           ? "Ready to view the complete FlipHTML5 pages? Switch to 'FlipHTML5 Live' above or open a direct FlipHTML5 tab."
-          : "This classmate's FlipHTML5 publication is currently pending upload.",
+          : "This Seminars & Field Studies Journal is currently pending upload.",
         frontFooterLeft: "PAGE 07",
         frontFooterRight: "END OF PREVIEW",
         backKicker: "COLOPHON",
@@ -766,7 +775,6 @@
     setBook3dPage(next, totalSheets);
   });
 
-  // Swipe / drag horizontally on 3D book stage to flip pages
   let bookDragStartX = null;
   book3dStage.addEventListener("pointerdown", (e) => {
     bookDragStartX = e.clientX;
@@ -825,8 +833,17 @@
     }
   });
 
-  // === BOOTSTRAP ===
-  navCubeSlot.innerHTML = createSevenCubeLogoSVG("nav-cube");
+  // === HERO INTERACTIONS & BOOTSTRAP ===
+  function scrollToLibrary() {
+    document.getElementById("library")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  exploreBtn.addEventListener("click", scrollToLibrary);
+  heroCubeSlot.addEventListener("click", scrollToLibrary);
+
+  navCubeSlot.innerHTML = createSevenCubeLogoSVG("nav-cube", false);
+  heroCubeSlot.innerHTML = createSevenCubeLogoSVG("hero-cube", true);
+
   renderCounts();
   renderCards();
 })();
