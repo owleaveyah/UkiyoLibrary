@@ -197,9 +197,13 @@
     const allEl = document.getElementById("count-all");
     const pubEl = document.getElementById("count-published");
     const penEl = document.getElementById("count-pending");
+    const heroMetaEl = document.getElementById("hero-meta-text");
     if (allEl) allEl.textContent = classmates.length;
     if (pubEl) pubEl.textContent = publishedCount;
     if (penEl) penEl.textContent = pendingCount;
+    if (heroMetaEl) {
+      heroMetaEl.textContent = `A–Z • ${classmates.length} Journals • ${publishedCount} Live Flipbooks`;
+    }
   }
 
   function nudgePendingBadge() {
