@@ -1,8 +1,8 @@
 /**
- * Ukiyo Cuadro — Liquid Thermal-Aura Mesh Canvas (#aura-canvas)
- * Smooth 60fps organic ribbon waves & radial aura blooms,
- * dampened mouse-parallax, and automatic throttling when modal is open
- * or prefers-reduced-motion is enabled.
+ * Ukiyo Cuadro — Diagonal Thermal-Aura Streaks Canvas (#aura-canvas)
+ * Recreates layered diagonal golden-cream -> coral -> violet lens-flare streaks
+ * drifting over a matte charcoal-grain void at 60fps, with dampened mouse
+ * parallax and automatic throttling when the reader modal is open.
  */
 (function () {
   const canvas = document.getElementById("aura-canvas");
@@ -21,60 +21,88 @@
   let currentMouseX = 0;
   let currentMouseY = 0;
 
-  const blobs = [
-    { x: 0.22, y: 0.28, r: 0.42, color: "rgba(107, 33, 168, 0.78)", speed: 0.00032, phase: 0.0 },
-    { x: 0.76, y: 0.26, r: 0.36, color: "rgba(157, 78, 221, 0.55)", speed: 0.00027, phase: 1.7 },
-    { x: 0.52, y: 0.54, r: 0.34, color: "rgba(225, 29, 72, 0.58)", speed: 0.00038, phase: 3.1 },
-    { x: 0.32, y: 0.76, r: 0.29, color: "rgba(255, 158, 0, 0.48)", speed: 0.00042, phase: 4.5 },
-    { x: 0.68, y: 0.72, r: 0.22, color: "rgba(255, 243, 176, 0.26)", speed: 0.00035, phase: 2.3 }
+  // Elongated diagonal thermal streaks matching the reference light-flare composition
+  const streaks = [
+    // Upper-left twin diagonal flare
+    {
+      x: 0.10, y: 0.18, rx: 0.34, ry: 0.052, angle: -0.96,
+      driftX: 0.055, driftY: 0.065, speed: 0.00024, phase: 0.0, alpha: 0.96
+    },
+    {
+      x: 0.02, y: 0.25, rx: 0.26, ry: 0.044, angle: -1.02,
+      driftX: 0.045, driftY: 0.055, speed: 0.00029, phase: 1.4, alpha: 0.86
+    },
+    // Lower-right twin diagonal flare
+    {
+      x: 0.88, y: 0.82, rx: 0.36, ry: 0.058, angle: -0.88,
+      driftX: 0.06, driftY: 0.06, speed: 0.00022, phase: 2.6, alpha: 0.98
+    },
+    {
+      x: 0.95, y: 0.75, rx: 0.24, ry: 0.046, angle: -0.94,
+      driftX: 0.04, driftY: 0.05, speed: 0.00027, phase: 3.9, alpha: 0.82
+    },
+    // Subtle secondary diagonal flares sweeping slowly along opposite edges
+    {
+      x: 0.82, y: 0.14, rx: 0.22, ry: 0.038, angle: -0.82,
+      driftX: 0.05, driftY: 0.045, speed: 0.00019, phase: 5.1, alpha: 0.45
+    },
+    {
+      x: 0.16, y: 0.86, rx: 0.22, ry: 0.038, angle: -0.92,
+      driftX: 0.05, driftY: 0.045, speed: 0.00021, phase: 0.8, alpha: 0.42
+    }
   ];
 
   function resize() {
-    const scale = 0.5; // Low-res buffer + CSS blur(48px) gives silky performance
-    width = Math.max(320, Math.floor(window.innerWidth * scale));
-    height = Math.max(240, Math.floor(window.innerHeight * scale));
+    const scale = 0.65;
+    width = Math.max(420, Math.floor(window.innerWidth * scale));
+    height = Math.max(300, Math.floor(window.innerHeight * scale));
     canvas.width = width;
     canvas.height = height;
     drawFrame(performance.now());
   }
 
-  function drawFrame(now) {
-    const t = reduceMotionQuery.matches ? 1200 : now;
+  function drawStreak(cx, cy, rx, ry, angle, alpha) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(angle);
+    ctx.scale(1, ry / rx);
 
-    ctx.fillStyle = "#07040D";
+    const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, rx);
+    grad.addColorStop(0.0, `rgba(255, 245, 185, ${(0.96 * alpha).toFixed(3)})`);
+    grad.addColorStop(0.26, `rgba(255, 182, 72, ${(0.92 * alpha).toFixed(3)})`);
+    grad.addColorStop(0.48, `rgba(232, 92, 138, ${(0.76 * alpha).toFixed(3)})`);
+    grad.addColorStop(0.72, `rgba(126, 58, 224, ${(0.56 * alpha).toFixed(3)})`);
+    grad.addColorStop(0.88, `rgba(74, 28, 138, ${(0.24 * alpha).toFixed(3)})`);
+    grad.addColorStop(1.0, "rgba(18, 17, 21, 0)");
+
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(0, 0, rx, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawFrame(now) {
+    const t = reduceMotionQuery.matches ? 1800 : now;
+    const baseSpan = Math.max(width, height);
+
+    // Matte charcoal-void backdrop matching the reference texture
+    ctx.fillStyle = "#121115";
     ctx.fillRect(0, 0, width, height);
 
     ctx.globalCompositeOperation = "screen";
 
-    for (let i = 0; i < blobs.length; i++) {
-      const b = blobs[i];
-      const waveX = Math.sin(t * b.speed + b.phase) * 0.14;
-      const waveY = Math.cos(t * (b.speed * 1.15) + b.phase * 1.3) * 0.12;
-      const cx = (b.x + waveX) * width;
-      const cy = (b.y + waveY) * height;
-      const radius = b.r * Math.max(width, height);
+    for (let i = 0; i < streaks.length; i++) {
+      const s = streaks[i];
+      const cx = (s.x + Math.sin(t * s.speed + s.phase) * s.driftX) * width;
+      const cy = (s.y + Math.cos(t * (s.speed * 1.13) + s.phase * 1.2) * s.driftY) * height;
+      const pulse = 0.92 + Math.sin(t * (s.speed * 1.6) + s.phase) * 0.08;
+      const rx = s.rx * baseSpan * pulse;
+      const ry = s.ry * baseSpan * (0.94 + Math.cos(t * (s.speed * 1.4) + s.phase) * 0.06);
+      const angle = s.angle + Math.sin(t * (s.speed * 0.8) + s.phase) * 0.07;
 
-      const grad = ctx.createRadialGradient(cx, cy, radius * 0.04, cx, cy, radius);
-      grad.addColorStop(0, b.color);
-      grad.addColorStop(0.55, b.color.replace(/[\d.]+\)$/, "0.18)"));
-      grad.addColorStop(1, "rgba(7, 4, 13, 0)");
-
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-      ctx.fill();
+      drawStreak(cx, cy, rx, ry, angle, s.alpha);
     }
-
-    // Subtle diagonal cosmic ribbon sweep
-    const ribbonOffset = Math.sin(t * 0.00022) * height * 0.16;
-    const ribbonGrad = ctx.createLinearGradient(0, height * 0.25 + ribbonOffset, width, height * 0.75 - ribbonOffset);
-    ribbonGrad.addColorStop(0, "rgba(107, 33, 168, 0)");
-    ribbonGrad.addColorStop(0.35, "rgba(225, 29, 72, 0.24)");
-    ribbonGrad.addColorStop(0.65, "rgba(255, 158, 0, 0.22)");
-    ribbonGrad.addColorStop(1, "rgba(7, 4, 13, 0)");
-
-    ctx.fillStyle = ribbonGrad;
-    ctx.fillRect(0, 0, width, height);
 
     ctx.globalCompositeOperation = "source-over";
   }
@@ -84,7 +112,6 @@
 
     if (reduceMotionQuery.matches) return;
 
-    // Throttle to ~12fps when modal is open to prioritize flipbook smoothness
     const minDelta = isThrottled ? 85 : 16;
     if (now - lastFrameTime < minDelta) return;
     lastFrameTime = now;
@@ -101,8 +128,8 @@
     if (reduceMotionQuery.matches || isThrottled) return;
     const nx = e.clientX / window.innerWidth - 0.5;
     const ny = e.clientY / window.innerHeight - 0.5;
-    targetMouseX = -nx * 26;
-    targetMouseY = -ny * 26;
+    targetMouseX = -nx * 24;
+    targetMouseY = -ny * 24;
   }, { passive: true });
 
   window.addEventListener("resize", resize);

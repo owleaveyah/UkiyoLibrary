@@ -90,7 +90,7 @@ body {
   height: calc(100vh + 80px);
   z-index: -2;
   pointer-events: none;
-  filter: blur(48px) contrast(135%);
+  filter: blur(18px) saturate(116%) contrast(112%);
   will-change: transform;
 }
 
@@ -101,8 +101,8 @@ body {
   height: 100vh;
   z-index: -1;
   pointer-events: none;
-  opacity: 0.045;
-  mix-blend-mode: overlay;
+  opacity: 0.095;
+  mix-blend-mode: soft-light;
   animation: grainShift 8s steps(6) infinite;
 }
 
