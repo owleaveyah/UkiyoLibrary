@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UKIYO-BSEMC LIBRARY OF JOURNALS — Batch BSEMC 4A</title>
+  <meta name="description" content="Batch BSEMC 4A — Ukiyo Cuadro Interactive Learning Journal Archive & Flipbook Library (23 Classmates, A–Z)." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:ital,wght@0,700;0,800;1,800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Liquid Thermal-Aura Mesh Canvas (z-index: -2) -->
+  <canvas id="aura-canvas" aria-hidden="true"></canvas>
+
+  <!-- Mandatory Animated Film Grain Overlay (z-index: -1) -->
+  <svg class="film-grain" aria-hidden="true" width="100%" height="100%">
+    <filter id="ukiyo-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+    <rect width="100%" height="100%" filter="url(#ukiyo-grain)" />
+  </svg>
+
+  <div class="app-shell" id="app-shell">
+    <!-- State 01: Header & Batch Identification -->
+    <header class="wireframe-header" id="top">
+      <div class="header-top-row">
+        <!-- Top-Left Title Lockup -->
+        <div class="batch-lockup">
+          <div class="batch-eyebrow-row">
+            <span class="nav-logo" id="nav-cube-slot" aria-hidden="true"></span>
+            <span class="batch-eyebrow">BATCH BSEMC 4A</span>
+            <span class="batch-tag">UKIYOCUADRO // 2026</span>
+          </div>
+          <h1 class="main-headline">UKIYO-BSEMC LIBRARY OF JOURNALS</h1>
+        </div>
+
+        <!-- Top-Right Filter Pills & Layout Toggle -->
+        <div class="header-utilities">
+          <div class="filter-pills" role="group" aria-label="Filter journals">
+            <button class="filter-pill is-active" data-filter="all" type="button">
+              All <span class="pill-count" id="count-all">23</span>
+            </button>
+            <button class="filter-pill" data-filter="published" type="button">
+              Ready <span class="pill-count" id="count-published">9</span>
+            </button>
+            <button class="filter-pill" data-filter="pending" type="button">
+              Pending <span class="pill-count" id="count-pending">14</span>
+            </button>
+          </div>
+
+          <div class="view-toggle" role="group" aria-label="Layout mode">
+            <button class="view-btn is-active" id="view-crate-btn" data-view="crate" type="button" title="3D Angled Horizontal Carousel">
+              3D Shelf
+            </button>
+            <button class="view-btn" id="view-grid-btn" data-view="grid" type="button" title="Responsive Archive Grid">
+              Grid
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Centered Pill Search Bar directly beneath Main Headline -->
+      <div class="search-center-row">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+          </svg>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Search (Last Name / Letter)"
+            autocomplete="off"
+            aria-label="Search by last name or starting letter"
+          />
+          <kbd class="search-kbd" title="Press / to focus search">/</kbd>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main 3D Angled Horizontal Carousel + Active Student Spotlight -->
+    <main class="carousel-main" id="library">
+      <section class="carousel-zone" aria-label="3D Angled Horizontal Journal Carousel">
+        <div class="crate-stage" id="crate-stage">
+          <button class="shelf-arrow shelf-prev" id="shelf-prev" type="button" aria-label="Previous journal">
+            <span aria-hidden="true">←</span>
+          </button>
+
+          <div class="crate-viewport" id="crate-viewport" tabindex="0" aria-label="Horizontally scrollable 3D classmate journal shelf">
+            <div class="crate-track" id="journal-collection"></div>
+          </div>
+
+          <button class="shelf-arrow shelf-next" id="shelf-next" type="button" aria-label="Next journal">
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <!-- Empty Search State -->
+        <div class="empty-state hidden" id="empty-state">
+          <p class="empty-title">No matching journals found</p>
+          <p class="empty-sub">Try another surname, starting letter, or switch back to <strong>All (23)</strong>.</p>
+          <button class="cta-secondary" id="reset-filters-btn" type="button">Reset Search &amp; Filters</button>
+        </div>
+      </section>
+
+      <!-- Active Student Spotlight & Readability Status Indicator -->
+      <section class="spotlight-section" id="spotlight-section" aria-live="polite">
+        <div class="spotlight-card">
+          <div class="spotlight-meta-row">
+            <span class="spotlight-index" id="readout-index">#01</span>
+            <span class="spotlight-label">ACTIVE STUDENT JOURNAL</span>
+          </div>
+
+          <div class="spotlight-name-wrap">
+            <h2 class="spotlight-name" id="readout-name">ANCAJAS, M. C.</h2>
+          </div>
+
+          <button class="readability-badge is-pending" id="readability-badge" type="button">
+            ⏳ JOURNAL NOT YET UPLOADED
+          </button>
+        </div>
+
+        <!-- A–Z Quick-Jump Rail -->
+        <div class="az-rail-wrap" id="az-rail-wrap">
+          <div class="az-rail" id="az-rail" role="tablist" aria-label="Jump to classmate A to Z"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>BATCH BSEMC 4A • UKIYO-BSEMC LIBRARY OF JOURNALS • A–Z (23 ENTRIES)</p>
+    </footer>
+  </div>
+
+  <!-- State 02: Focused Flipbook Reader Stage ("Once Selected") -->
+  <div class="modal-backdrop hidden" id="reader-modal" role="dialog" aria-modal="true" aria-labelledby="modal-student-name">
+    <div class="reader-stage-shell">
+      <!-- Wrapped Top Segmented Story Progress Bar -->
+      <div class="story-progress-bar" id="story-progress-bar" aria-label="Classmate story navigation"></div>
+
+      <!-- Centerpiece Flipbook Frame with Floating Top-Right Exit Control -->
+      <div class="flipbook-container" id="flipbook-container">
+        <!-- Top-Right Floating Circular Exit Button (44px x 44px, Esc) -->
+        <button class="modal-exit-fab" id="modal-close-btn" type="button" aria-label="Exit flipbook reader (Esc)" title="Close reader (Esc)">
+          <span aria-hidden="true">×</span>
+        </button>
+
+        <!-- Frame Header -->
+        <div class="flipbook-frame-header">
+          <div class="modal-student-meta">
+            <span class="modal-index" id="modal-index">#02</span>
+            <div>
+              <h2 class="modal-student-name" id="modal-student-name">BESARES, R. J.</h2>
+              <p class="modal-student-sub">BATCH BSEMC 4A • Field Study &amp; Seminar Journal</p>
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <div class="reader-mode-switch" id="reader-mode-switch" role="group" aria-label="Reader mode">
+              <button class="mode-btn is-active" data-mode="embed" type="button">FlipHTML5 Live</button>
+              <button class="mode-btn" data-mode="preview3d" type="button">3D Page-Flipper</button>
+            </div>
+
+            <a class="modal-external-btn" id="modal-external-link" href="#" target="_blank" rel="noopener noreferrer">
+              Open Direct FlipHTML5 Tab <span aria-hidden="true">↗</span>
+            </a>
+
+            <div class="modal-nav-pair">
+              <button class="modal-nav-btn" id="modal-prev-btn" type="button" aria-label="Previous classmate">← Prev</button>
+              <button class="modal-nav-btn" id="modal-next-btn" type="button" aria-label="Next classmate">Next →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Viewport inside Prism Frame -->
+        <div class="flipbook-viewport">
+          <!-- Live FlipHTML5 Embed -->
+          <div class="embed-frame-wrap" id="embed-frame-wrap">
+            <div class="iframe-loading" id="iframe-loading">
+              <span class="loading-spinner" aria-hidden="true"></span>
+              <span>Loading FlipHTML5 Publication...</span>
+            </div>
+            <iframe
+              id="flipbook-iframe"
+              title="Classmate FlipHTML5 Journal"
+              allow="fullscreen; autoplay"
+              allowfullscreen
+              loading="lazy"
+            ></iframe>
+            <div class="iframe-fallback-note">
+              <span>Use FlipHTML5 controls directly inside the frame, switch to <strong>3D Page-Flipper</strong>, or</span>
+              <a id="iframe-fallback-link" href="#" target="_blank" rel="noopener noreferrer">Open Direct FlipHTML5 Tab ↗</a>
+            </div>
+          </div>
+
+          <!-- Interactive 3D Page-Flipper -->
+          <div class="preview3d-wrap hidden" id="preview3d-wrap">
+            <div class="book3d-stage" id="book3d-stage">
+              <div class="book3d" id="book3d"></div>
+            </div>
+          </div>
+
+          <!-- Pending Fallback (if navigated via story bar) -->
+          <div class="pending-stage hidden" id="pending-stage">
+            <div class="pending-aura-card">
+              <span class="pending-badge">⏳ JOURNAL NOT YET UPLOADED</span>
+              <div class="pending-monogram" id="pending-monogram">AC</div>
+              <h3 class="pending-name" id="pending-name">ANCAJAS, M. C.</h3>
+              <p class="pending-desc">
+                This classmate's Field Study &amp; Seminar journal is pending upload.
+              </p>
+              <button class="cta-primary" id="jump-next-published-btn" type="button">
+                Jump to Next Ready Journal →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Action Bar: ◀ CLICK TO FLIP THROUGH THE PAGES ▶ -->
+      <div class="bottom-flip-bar" id="bottom-flip-bar">
+        <button class="flip-edge-btn" id="book3d-prev" type="button" aria-label="Flip page backward">◀</button>
+        <button class="flip-prompt-pill" id="flip-prompt-btn" type="button">
+          CLICK TO FLIP THROUGH THE PAGES
+          <span class="book3d-counter" id="book3d-counter">Page 01 / 08</span>
+        </button>
+        <button class="flip-edge-btn" id="book3d-next" type="button" aria-label="Flip page forward">▶</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js" defer></script>
+  <script src="aura.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
