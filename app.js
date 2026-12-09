@@ -322,6 +322,8 @@
         if (didDragRecently) return;
         if (isLive) {
           openModalById(student.id);
+        } else if (state.view === "grid" || card.classList.contains("is-centered")) {
+          openModalById(student.id);
         } else {
           scrollToCardIndex(idx);
           nudgePendingBadge();
@@ -331,7 +333,7 @@
       card.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
-          if (isLive) {
+          if (isLive || state.view === "grid" || card.classList.contains("is-centered")) {
             openModalById(student.id);
           } else {
             scrollToCardIndex(idx);
@@ -474,16 +476,16 @@
         const focus = 1 - smooth; // 1 at center, 0 off-center
 
         const scale = 0.89 + focus * 0.21;
-        const tz = focus * 54;
+        const ty = -10 * focus;
         const rotZ = -8.5 * smooth;
         const rotY = 18 * Math.sin(norm * (Math.PI * 0.5));
         const tiltX = Number(card.dataset.tiltX || 0) * focus;
         const tiltY = Number(card.dataset.tiltY || 0) * focus;
 
-        card.style.transform = `translate3d(0, 0, ${tz.toFixed(1)}px) rotateZ(${rotZ.toFixed(2)}deg) rotateY(${(rotY + tiltY).toFixed(2)}deg) rotateX(${tiltX.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+        card.style.transform = `perspective(1200px) translateY(${ty.toFixed(1)}px) rotateZ(${rotZ.toFixed(2)}deg) rotateY(${(rotY + tiltY).toFixed(2)}deg) rotateX(${tiltX.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
 
         const isReady = card.dataset.ready === "true";
-        card.style.opacity = (isReady ? 0.82 + focus * 0.18 : 0.5 + focus * 0.22).toFixed(3);
+        card.style.opacity = (isReady ? 0.84 + focus * 0.16 : 0.54 + focus * 0.22).toFixed(3);
       } else {
         card.style.transform = "";
         card.style.opacity = "";
@@ -562,12 +564,12 @@
     const dx = e.clientX - dragStartX;
     dragVelocity = e.clientX - lastDragX;
     lastDragX = e.clientX;
-    if (Math.abs(dx) > 6) {
+    if (Math.abs(dx) > 10) {
       didDragRecently = true;
+      crateViewport.scrollLeft = clampScroll(dragStartScroll - dx);
+      targetScrollLeft = crateViewport.scrollLeft;
+      updateCenteredCard();
     }
-    crateViewport.scrollLeft = clampScroll(dragStartScroll - dx);
-    targetScrollLeft = crateViewport.scrollLeft;
-    updateCenteredCard();
   });
 
   window.addEventListener("pointerup", () => {
