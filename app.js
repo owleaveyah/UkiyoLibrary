@@ -99,6 +99,12 @@
     return (firstLetter + secondLetter).toUpperCase();
   }
 
+  function getFlipbookCoverUrl(url) {
+    if (!url) return null;
+    const base = url.split("#")[0].replace(/\/+$/, "");
+    return `${base}/files/shot.jpg`;
+  }
+
   function getFilteredClassmates() {
     const query = normalizeText(state.search.trim());
     return classmates.filter((item) => {
@@ -226,6 +232,7 @@
     list.forEach((student, idx) => {
       const isLive = Boolean(student.url);
       const monogram = getMonogram(student.name);
+      const coverUrl = getFlipbookCoverUrl(student.url);
 
       const card = document.createElement("article");
       card.className = "journal-card";
@@ -259,6 +266,11 @@
               <span class="mini-page-line short"></span>
             </div>
             <div class="mini-book-cover">
+              ${
+                coverUrl
+                  ? `<img class="mini-book-cover-img" src="${coverUrl}" alt="" loading="lazy" />`
+                  : ""
+              }
               <div class="charm-iso-frame">
                 <span class="charm-monogram">${monogram}</span>
               </div>
@@ -271,6 +283,20 @@
           <p class="student-subtitle">Seminars &amp; Field Studies Journal</p>
         </div>
       `;
+
+      const coverImgs = card.querySelectorAll(".mini-book-cover-img");
+      coverImgs.forEach((img) => {
+        if (img.complete && img.naturalWidth > 0 && img.parentNode) {
+          img.parentNode.classList.add("has-cover-img");
+        }
+        img.addEventListener("load", () => {
+          if (img.parentNode) img.parentNode.classList.add("has-cover-img");
+        });
+        img.addEventListener("error", () => {
+          if (img.parentNode) img.parentNode.classList.remove("has-cover-img");
+          img.style.display = "none";
+        });
+      });
 
       // Subtle 3D tilt (blended cleanly via data attributes in Crate mode, or directly in Grid mode)
       card.addEventListener("pointermove", (e) => {
@@ -711,15 +737,22 @@
       }
     ];
 
+    const coverUrl = getFlipbookCoverUrl(student.url);
+
     book3dEl.innerHTML = "";
     sheets.forEach((data, idx) => {
       const sheet = document.createElement("div");
       sheet.className = "book3d-sheet";
       sheet.style.zIndex = String(sheets.length - idx);
+      const frontCoverImg =
+        idx === 0 && coverUrl
+          ? `<img class="sheet-cover-img" src="${coverUrl}" alt="${student.name} cover" onload="if(this.nextElementSibling)this.nextElementSibling.style.display='none'" onerror="this.style.display='none'" />`
+          : "";
       sheet.innerHTML = `
         <div class="sheet-face sheet-front">
+          <span class="sheet-kicker">${data.frontKicker}</span>
+          ${frontCoverImg}
           <div>
-            <span class="sheet-kicker">${data.frontKicker}</span>
             <h3 class="sheet-heading">${data.frontTitle}</h3>
             <p class="sheet-body">${data.frontBody}</p>
           </div>
