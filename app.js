@@ -291,9 +291,9 @@
         });
       });
 
-      // Subtle 3D tilt (blended cleanly via data attributes in Crate mode, or directly in Grid mode)
+      // Subtle 3D tilt on desktop hover (skip touch so taps stay crisp)
       card.addEventListener("pointermove", (e) => {
-        if (!isLive || reduceMotionQuery.matches || isPointerDown) return;
+        if (!isLive || reduceMotionQuery.matches || isPointerDown || e.pointerType === "touch") return;
         const rect = card.getBoundingClientRect();
         const x = (e.clientX - rect.left) / rect.width - 0.5;
         const y = (e.clientY - rect.top) / rect.height - 0.5;
@@ -548,7 +548,7 @@
   let dragVelocity = 0;
 
   crateViewport.addEventListener("pointerdown", (e) => {
-    if (state.view !== "crate" || e.button !== 0) return;
+    if (state.view !== "crate" || e.button !== 0 || e.pointerType === "touch") return;
     stopGlide();
     isPointerDown = true;
     didDragRecently = false;

@@ -65,15 +65,17 @@ html {
   scroll-behavior: smooth;
   background-color: #121115;
   color: var(--text-primary);
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
+  min-height: 100dvh;
   font-family: var(--font-body);
   background: transparent;
   color: var(--text-primary);
-  overflow-x: hidden;
+  overflow-x: clip;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
@@ -86,8 +88,8 @@ body {
 #aura-canvas {
   position: fixed;
   inset: 0;
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  height: 100%;
   z-index: 0;
   pointer-events: none;
   filter: blur(14px) saturate(112%) contrast(108%);
@@ -96,8 +98,8 @@ body {
 .film-grain {
   position: fixed;
   inset: 0;
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  height: 100%;
   z-index: 1;
   pointer-events: none;
   opacity: 0.085;
@@ -647,6 +649,8 @@ body {
   overflow-y: visible;
   padding: 44px 0 48px;
   scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
   cursor: grab;
   outline: none;
 }
@@ -1235,9 +1239,12 @@ body {
 }
 
 .reader-stage-shell {
-  width: 100vw;
+  width: 100%;
   height: 100vh;
+  height: 100dvh;
   max-width: none;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -1746,8 +1753,9 @@ body {
 @media (max-width: 960px) {
   .nav-pill {
     flex-wrap: wrap;
-    border-radius: 24px;
-    padding: 12px 14px;
+    border-radius: 22px;
+    padding: 10px 14px;
+    gap: 10px;
   }
 
   .search-box {
@@ -1758,17 +1766,46 @@ body {
 
   .filter-pills {
     overflow-x: auto;
+    scrollbar-width: none;
     max-width: 100%;
+  }
+
+  .filter-pills::-webkit-scrollbar {
+    display: none;
   }
 }
 
 @media (max-width: 760px) {
+  .search-kbd {
+    display: none;
+  }
+
   .flipbook-frame-header {
-    padding: 6px 10px;
+    padding: 8px 10px;
+    gap: 8px;
   }
 
   .modal-student-sub {
     display: none;
+  }
+
+  #modal-fullscreen-btn {
+    display: none;
+  }
+
+  .modal-actions {
+    gap: 6px;
+  }
+
+  .mode-btn {
+    padding: 5px 9px;
+    font-size: 0.7rem;
+  }
+
+  .modal-nav-btn,
+  .modal-external-btn {
+    padding: 6px 10px;
+    font-size: 0.72rem;
   }
 
   .bottom-flip-bar {
@@ -1783,25 +1820,206 @@ body {
 }
 
 @media (max-width: 640px) {
+  .nav-wrapper {
+    top: 8px;
+    padding: 0 10px;
+  }
+
+  .nav-pill {
+    padding: 10px 12px;
+    gap: 8px;
+    border-radius: 18px;
+  }
+
+  .nav-logo {
+    width: 30px;
+    height: 30px;
+  }
+
+  .brand-wordmark {
+    font-size: 0.82rem;
+    gap: 4px;
+  }
+
+  .brand-divider,
+  .brand-year {
+    font-size: 0.76rem;
+  }
+
+  .filter-pills {
+    width: 100%;
+    justify-content: space-between;
+    gap: 4px;
+  }
+
+  .filter-pill {
+    flex: 1;
+    justify-content: center;
+    padding: 6px 8px;
+    font-size: 0.66rem;
+    white-space: nowrap;
+  }
+
+  /* Prevent iOS Safari zoom on input focus */
+  #search-input {
+    font-size: 16px;
+    padding: 8px 16px 8px 36px;
+  }
+
   .hero {
-    min-height: 64vh;
-    padding-top: 24px;
+    min-height: auto;
+    padding: 26px 16px 24px;
+  }
+
+  .hero-stage {
+    width: 210px;
+    height: 185px;
+    margin-bottom: 6px;
+  }
+
+  .hero-cube-cluster {
+    width: 164px;
+    height: 164px;
+  }
+
+  .ripple.r1 { width: 112px; height: 112px; }
+  .ripple.r2 { width: 160px; height: 160px; }
+  .ripple.r3 { width: 208px; height: 208px; }
+
+  .ray {
+    height: 160px;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+  }
+
+  .hero-title {
+    font-size: clamp(1.95rem, 9.2vw, 2.7rem);
+    gap: 8px;
+  }
+
+  .hero-subtitle {
+    font-size: 0.92rem;
+    margin: 10px auto 18px;
+  }
+
+  .hero-actions {
+    width: 100%;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .cta-primary {
+    padding: 12px 26px;
+    font-size: 0.9rem;
+  }
+
+  .hero-meta-chip {
+    font-size: 0.7rem;
+    padding: 8px 14px;
+  }
+
+  .library-section {
+    padding: 18px 0 36px;
+  }
+
+  .library-toolbar {
+    padding: 0 16px;
+    margin-bottom: 6px;
+    align-items: center;
+  }
+
+  .active-readout {
+    display: none;
+  }
+
+  .crate-viewport {
+    padding: 28px 0 32px;
   }
 
   .journal-card {
-    flex: 0 0 240px;
+    flex: 0 0 min(214px, 62vw);
   }
 
   .crate-track {
-    padding: 16px calc(50vw - 120px);
+    gap: 14px;
+    padding: 12px calc(50vw - min(107px, 31vw));
+  }
+
+  .crate-stage.is-grid .crate-viewport {
+    padding: 12px 14px 24px;
+  }
+
+  .crate-stage.is-grid .crate-track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
   }
 
   .shelf-arrow {
     display: none;
   }
 
+  .spotlight-section {
+    padding: 0 16px;
+    gap: 14px;
+  }
+
+  .readability-badge {
+    font-size: 0.7rem;
+    padding: 8px 16px;
+  }
+
+  .az-rail-hint {
+    font-size: 0.66rem;
+  }
+
+  .az-rail {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 2px 2px 6px;
+  }
+
+  .az-rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .az-chip {
+    flex-shrink: 0;
+  }
+
+  .flipbook-frame-header {
+    padding: 6px 8px;
+  }
+
+  .modal-student-meta {
+    gap: 8px;
+    max-width: 58vw;
+  }
+
+  .modal-student-name {
+    font-size: 0.88rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .modal-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .reader-mode-switch {
+    display: none;
+  }
+
   .story-progress-bar {
-    gap: 3px;
+    gap: 2px;
+    padding: 4px 8px 2px;
   }
 
   .book3d-stage {
