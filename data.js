@@ -7,7 +7,7 @@ window.UKIYOCUADRO_CLASSMATES = [
   { id: "02", name: "BIGNAYAN, E.", url: "https://online.fliphtml5.com/jujinjujin/journal-7/", aura: "crimson" },
   { id: "03", name: "BILBAO, K.", url: "https://online.fliphtml5.com/kirbybilbao/bilbaokirby-journal/", aura: "orchid" },
   { id: "04", name: "CABANGAL, J. M.", url: "https://online.fliphtml5.com/JanineMC/Cabangal_EductourPF/", aura: "amber" },
-  { id: "05", name: "CARBAJOSA, O. F.", url: null, aura: "crimson" },
+  { id: "05", name: "CARBAJOSA, O. F.", url: "https://online.fliphtml5.com/zqfqu/CARBAJOSA_Digital-Portfolio/", aura: "crimson" },
   { id: "06", name: "CARREON, J. M.", url: null, aura: "orchid" },
   { id: "07", name: "DEOCARES, W.", url: "https://online.fliphtml5.com/wendi_deocares/Deocares_Journal_Portfolio-nkVd/", aura: "amber" },
   { id: "08", name: "GEROCHI, O. G.", url: "https://online.fliphtml5.com/imjvs/gerochi-journal/", aura: "crimson" },
