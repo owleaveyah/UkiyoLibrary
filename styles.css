@@ -1456,8 +1456,12 @@ body {
 .embed-frame-wrap {
   position: relative;
   flex: 1;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
   background: #0B0514;
 }
 
@@ -1494,13 +1498,19 @@ body {
 }
 
 #flipbook-iframe {
-  position: relative;
+  position: absolute;
+  inset: 0;
   z-index: 1;
-  flex: 1;
-  width: 100%;
+  width: 1px;
+  min-width: 100%;
+  max-width: 100%;
   height: 100%;
   border: 0;
   background: transparent;
+}
+
+.mobile-reader-hint {
+  display: none;
 }
 
 .iframe-fallback-note {
@@ -1994,24 +2004,62 @@ body {
   }
 
   .flipbook-frame-header {
-    padding: 6px 8px;
+    padding: 5px 8px;
+    flex-wrap: nowrap;
+    gap: 6px;
   }
 
   .modal-student-meta {
-    gap: 8px;
-    max-width: 58vw;
+    flex: 1;
+    min-width: 0;
+    gap: 6px;
+    max-width: none;
+  }
+
+  .modal-index {
+    font-size: 0.72rem;
+    padding: 3px 6px;
+    flex-shrink: 0;
   }
 
   .modal-student-name {
-    font-size: 0.88rem;
+    font-size: 0.82rem;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
   .modal-actions {
-    width: 100%;
-    justify-content: space-between;
+    width: auto;
+    flex-shrink: 0;
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+
+  .modal-external-btn {
+    padding: 5px 9px;
+    font-size: 0.68rem;
+    white-space: nowrap;
+  }
+
+  .modal-nav-pair {
+    gap: 4px;
+  }
+
+  .modal-nav-btn {
+    padding: 5px 9px;
+    font-size: 0.72rem;
+  }
+
+  .nav-label {
+    display: none;
+  }
+
+  .modal-exit-fab {
+    width: 30px;
+    height: 30px;
+    font-size: 1.15rem;
+    flex-shrink: 0;
   }
 
   .reader-mode-switch {
@@ -2025,6 +2073,70 @@ body {
 
   .book3d-stage {
     height: 290px;
+  }
+}
+
+@media (max-width: 640px) and (orientation: portrait) {
+  .mobile-reader-hint {
+    position: absolute;
+    left: 50%;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: calc(100% - 20px);
+    padding: 6px 8px 6px 12px;
+    border-radius: 9999px;
+    background: rgba(14, 7, 26, 0.9);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 209, 102, 0.35);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+    color: var(--text-secondary);
+    font-size: 0.68rem;
+    white-space: nowrap;
+  }
+
+  .mobile-hint-link {
+    color: var(--text-on-gold);
+    background: var(--accent-solar-amber);
+    padding: 3px 9px;
+    border-radius: 9999px;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .mobile-hint-dismiss {
+    appearance: none;
+    border: none;
+    background: rgba(157, 78, 221, 0.25);
+    color: var(--text-primary);
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    font-size: 0.9rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .story-progress-bar {
+    padding: 3px 10px 2px;
+  }
+
+  .flipbook-frame-header {
+    padding: 4px 10px;
+  }
+
+  .modal-student-sub {
+    display: none;
   }
 }
 

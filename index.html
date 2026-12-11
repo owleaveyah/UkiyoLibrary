@@ -232,8 +232,8 @@
             </a>
 
             <div class="modal-nav-pair">
-              <button class="modal-nav-btn" id="modal-prev-btn" type="button" aria-label="Previous journal">← Prev</button>
-              <button class="modal-nav-btn" id="modal-next-btn" type="button" aria-label="Next journal">Next →</button>
+              <button class="modal-nav-btn" id="modal-prev-btn" type="button" aria-label="Previous journal">← <span class="nav-label">Prev</span></button>
+              <button class="modal-nav-btn" id="modal-next-btn" type="button" aria-label="Next journal"><span class="nav-label">Next</span> →</button>
             </div>
 
             <button class="modal-exit-fab" id="modal-close-btn" type="button" aria-label="Close reader (Esc)" title="Close reader (Esc)">
@@ -256,6 +256,11 @@
               allowfullscreen
               loading="lazy"
             ></iframe>
+            <div class="mobile-reader-hint" id="mobile-reader-hint" role="note">
+              <span>Tiny view? Rotate or</span>
+              <a class="mobile-hint-link" id="mobile-hint-newtab" href="#" target="_blank" rel="noopener noreferrer">Open Tab ↗</a>
+              <button class="mobile-hint-dismiss" id="mobile-hint-dismiss" type="button" aria-label="Dismiss tip">×</button>
+            </div>
           </div>
 
           <!-- Companion Interactive 3D Page-Flipper -->

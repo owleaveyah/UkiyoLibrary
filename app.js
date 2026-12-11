@@ -20,7 +20,8 @@
     lastSpotlightId: null,
     modalStudentId: null,
     readerMode: "embed", // 'embed' | 'preview3d'
-    book3dPage: 0
+    book3dPage: 0,
+    mobileHintDismissed: false
   };
 
   // DOM References
@@ -66,6 +67,9 @@
   const embedFrameWrap = document.getElementById("embed-frame-wrap");
   const iframeLoading = document.getElementById("iframe-loading");
   const flipbookIframe = document.getElementById("flipbook-iframe");
+  const mobileReaderHint = document.getElementById("mobile-reader-hint");
+  const mobileHintNewTab = document.getElementById("mobile-hint-newtab");
+  const mobileHintDismiss = document.getElementById("mobile-hint-dismiss");
 
   const preview3dWrap = document.getElementById("preview3d-wrap");
   const book3dStage = document.getElementById("book3d-stage");
@@ -845,6 +849,10 @@
       if (modalFullscreenBtn) modalFullscreenBtn.classList.remove("hidden");
       modalExternalLink.classList.remove("hidden");
       modalExternalLink.href = directUrl;
+      if (mobileHintNewTab) mobileHintNewTab.href = directUrl;
+      if (mobileReaderHint) {
+        mobileReaderHint.classList.toggle("hidden", state.mobileHintDismissed);
+      }
 
       iframeLoading.classList.remove("is-loaded");
       flipbookIframe.src = directUrl;
@@ -856,6 +864,7 @@
       readerModeSwitch.classList.add("hidden");
       if (modalFullscreenBtn) modalFullscreenBtn.classList.add("hidden");
       modalExternalLink.classList.add("hidden");
+      if (mobileReaderHint) mobileReaderHint.classList.add("hidden");
       pendingMonogram.textContent = getMonogram(student.name);
       pendingName.textContent = student.name;
       applyReaderMode("embed", student);
@@ -889,6 +898,13 @@
   flipbookIframe.addEventListener("load", () => {
     iframeLoading.classList.add("is-loaded");
   });
+
+  if (mobileHintDismiss && mobileReaderHint) {
+    mobileHintDismiss.addEventListener("click", () => {
+      state.mobileHintDismissed = true;
+      mobileReaderHint.classList.add("hidden");
+    });
+  }
 
   if (modalFullscreenBtn && flipbookContainer) {
     modalFullscreenBtn.addEventListener("click", () => {
