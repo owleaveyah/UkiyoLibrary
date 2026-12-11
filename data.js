@@ -18,7 +18,7 @@ window.UKIYOCUADRO_CLASSMATES = [
   { id: "13", name: "PERALTA, K. J.", url: null, aura: "crimson" },
   { id: "14", name: "PORNEL, A. D.", url: "https://online.fliphtml5.com/Pornel/Journal/", aura: "amber" },
   { id: "15", name: "RUBINO, V.", url: null, aura: "orchid" },
-  { id: "16", name: "SALAZAR, T. M.", url: null, aura: "crimson" },
+  { id: "16", name: "SALAZAR, T. M.", url: "https://online.fliphtml5.com/tngslzr/1_20261212_004329_0000/", aura: "crimson" },
   { id: "17", name: "TABJAN, P. G.", url: "https://online.fliphtml5.com/hwwszw/TabjanJournal/", aura: "amber" },
   { id: "18", name: "TRAVIÑA, J. R.", url: "https://online.fliphtml5.com/dsfem/TRAVINA_Journal", aura: "crimson" },
   { id: "19", name: "VALENZUELA, H. A.", url: "https://online.fliphtml5.com/hyacinthvalenzuela/VALENZUELA-BZkq/", aura: "orchid" },
